@@ -30,6 +30,7 @@ dependencies:
   geocoding: ^5.0.0
   speech_to_text: ^7.0.0
   google_mlkit_translation: ^0.13.0
+  dropdown_button2: ^2.3.9
   
 
 dev_dependencies:

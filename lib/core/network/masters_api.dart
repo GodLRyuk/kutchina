@@ -1027,7 +1027,10 @@ class TaskUsersApi {
     int pageSize = 10,
     String search = '',
   }) async {
+  
     final isSearch = search.isNotEmpty;
+    print("search is $search");
+     
     final res = await ApiService.instance.getCached(
       '/api/v1/task/users/',
       queryParams: isSearch
@@ -1035,6 +1038,7 @@ class TaskUsersApi {
           : {'page': page, 'page_size': pageSize},
     );
     final raw = res.data;
+    print("raw data is $raw");
 
     final List list;
     int? count;
@@ -1342,5 +1346,65 @@ class RegionOrdersApi {
       count: int.tryParse(meta['count']?.toString() ?? '') ?? orders.length,
       hasMore: meta['next'] != null,
     );
+  }
+}
+
+// For Disposition Api List fetch
+class Disposition {
+  final String id;
+  final String name;
+  Disposition({required this.id, required this.name});
+
+  factory Disposition.fromJson(Map<String, dynamic> json) {
+    return Disposition(
+      id: (json['id'] ?? '').toString(),
+      name: json['name']?.toString().trim() ?? '',
+    );
+  }
+
+  static Future<List<Disposition>> fetchDisposition() async {
+    final res = await ApiService.instance.getCached(
+      '/api/v1/masters/dispositions/',
+    );
+    final raw = res.data;
+    final list = raw is List ? raw : (raw is Map ? raw['data'] as List? ?? [] : []);
+    return list
+      .whereType<Map<String, dynamic>>()
+      .map(Disposition.fromJson)
+      .toList();
+  }
+}
+
+// For Disposition Api List fetch
+class Subdisposition {
+  final String id;
+  final String dispositionId; 
+  final String name;
+
+  Subdisposition({
+    required this.id,
+    required this.dispositionId,
+    required this.name,
+  });
+
+  factory Subdisposition.fromJson(Map<String, dynamic> json) {
+    return Subdisposition(
+      id: (json['id'] ?? '').toString(),
+      dispositionId: (json['fk_disposion_id'] ?? '').toString(),
+      name: json['name']?.toString().trim() ?? '',
+    );
+  }
+
+  static Future<List<Subdisposition>> fetchSubdisposition() async {
+    final res = await ApiService.instance.getCached(
+      '/api/v1/masters/sub-dispositions/',
+    );
+    final raw = res.data;
+    final list =
+        raw is List ? raw : (raw is Map ? raw['data'] as List? ?? [] : []);
+    return list
+        .whereType<Map<String, dynamic>>()
+        .map(Subdisposition.fromJson)
+        .toList();
   }
 }

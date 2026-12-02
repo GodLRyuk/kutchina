@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:intl/intl.dart';
 import 'package:kutchina/core/auth/app_roles.dart';
 import 'package:kutchina/core/constants/app_theme.dart';
@@ -7,6 +8,7 @@ import 'package:kutchina/core/services/api_services.dart';
 import 'package:kutchina/core/widgets/app_background.dart';
 import 'package:kutchina/core/widgets/app_bar.dart';
 import 'package:kutchina/core/widgets/app_bottom_nav.dart';
+import 'package:kutchina/core/widgets/skeleton_loader.dart';
 import 'package:kutchina/module/salesModule/pages/task_management/create_task.dart';
 import 'package:provider/provider.dart';
 
@@ -24,15 +26,24 @@ class _TaskListScreenState extends State<TaskListScreen> {
   bool get _isSalesExecutive =>
       context.read<AuthProvider>().role == AppRole.salesExec;
   bool get _canCreateTask => !_isSalesExecutive;
+  // Logged-in user's id. Match this to the getter in your AuthProvider.
+  String get _myId => context.read<AuthProvider>().user?.id.toString() ?? '';
   // done
 
   List<Map<String, dynamic>> _tasks = [];
   bool _loading = true;
   String? _error;
+  String? role;
+  String? asm;
+  String? bm;
+  String? sh;
+  String? se;
+  String? hod;
 
   @override
   void initState() {
     super.initState();
+
     _loadTasks();
   }
 
@@ -41,74 +52,96 @@ class _TaskListScreenState extends State<TaskListScreen> {
       _loading = true;
       _error = null;
     });
+
     try {
-      final response = await ApiService.instance.get('/api/v1/task/tasks/');
-      final data = response.data;
-      // print("Task data is $data");
-      final List<dynamic> rows;
-      if (data is List) {
-        rows = data;
-      } else if (data is Map) {
-        final nested = data['results'] ?? data['tasks'] ?? data['data'];
-        rows = nested is List ? nested : const [];
-      } else {
-        rows = const [];
-      }
+      //final auth = context.read<AuthProvider>();
+      final response = await ApiService.instance.get('/api/v1/task/tree/');
+
+      final resp = response.data;
+      //List<dynamic> rows = [];
       if (!mounted) return;
+
+      final mine = <Map<String, dynamic>>[];
+
+      // if (auth.role == AppRole.hod) {
+      //   for (final item in resp['data']) {
+      //     mine.add(Map<String, dynamic>.from(item as Map));
+      //     print("mine is $mine");
+      //   }
+      // }
+      //else {
+      for (final item in resp['data']) {
+        mine.add(Map<String, dynamic>.from(item as Map));
+        //}
+      }
+
+      mine.sort((a, b) => '${b['created_at']}'.compareTo('${a['created_at']}'));
       setState(() {
-        _tasks = rows.whereType<Map>().map(_asStringMap).toList();
+        _tasks = mine;
         _loading = false;
       });
     } on ApiException catch (error) {
       if (!mounted) return;
+
       setState(() {
         _error = error.message;
         _loading = false;
       });
-    } catch (_) {
+    } catch (e, stackTrace) {
+      print("Load Tasks Error: $e");
+      print(stackTrace);
+
       if (!mounted) return;
+
       setState(() {
-        _error = 'Unable to load tasks';
+        _error = 'Unable to load tasks: $e';
         _loading = false;
       });
     }
   }
 
-  Map<String, dynamic> _asStringMap(Map row) =>
-      row.map((key, value) => MapEntry(key.toString(), value));
+  // ******************************************************
+  // Map<String, dynamic> _asStringMap(Map row) =>
+  //     row.map((key, value) => MapEntry(key.toString(), value));
 
-  Map<int, List<Map<String, dynamic>>> get _childrenByParent {
-    final ids = _tasks.map((t) => t['id']).toSet();
+  /// Walks the whole tree and keeps the user's own tasks.
+  // void _collectMyTasks(
+  //   List<dynamic> rows,
+  //   String myId,
+  //   List<Map<String, dynamic>> out,
+  // ) {
+  //   for (final task in rows.whereType<Map>().map(_asStringMap)) {
+  //     if (_isMine(task, myId)) out.add(task);
+  //     // Nested lists: assignedToBm, assignedToSH, ...
+  //     task.forEach((key, value) {
+  //       final k = key.toLowerCase();
+  //       if (value is List && (k == 'children' || k.startsWith('assignedto'))) {
+  //         _collectMyTasks(value, myId, out);
+  //       }
+  //     });
+  //   }
+  // }
 
-    final map = <int, List<Map<String, dynamic>>>{};
-    for (final t in _tasks) {
-      final parentId = t['parent_task_id'];
+  /// True when the user created the task or it is assigned to the user.
+  // bool _isMine(Map<String, dynamic> task, String myId) {
+  //   if (myId.isEmpty) return false;
+  //   if ('${task['created_by']}' == myId) return true;
+  //   final assignments = task['assignments'];
+  //   return assignments is List &&
+  //       assignments.whereType<Map>().any((a) => '${a['assigned_to']}' == myId);
+  // }
 
-      if (parentId is int && ids.contains(parentId)) {
-        map.putIfAbsent(parentId, () => []).add(t);
-      }
-    }
-    return map;
-  }
-
-  List<Map<String, dynamic>> get _visibleTasks {
-    final ids = _tasks.map((t) => t['id']).toSet();
-    return _tasks.where((t) {
-      final parentId = t['parent_task_id'];
-      final isChild = parentId is int && ids.contains(parentId);
-      return !isChild;
-    }).toList();
-  }
+  // ************************************************************
 
   Future<void> _openCreateTask({Map<String, dynamic>? task}) async {
-    final result = await Navigator.push(
+    await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => CreateTaskScreen(showBottomNav: false, task: task),
       ),
     );
-    if (!mounted) return;
-    if (result != null) _loadTasks();
+
+    if (mounted) _loadTasks();
   }
 
   @override
@@ -161,11 +194,11 @@ class _TaskListScreenState extends State<TaskListScreen> {
                 ),
                 const SizedBox(height: 18),
                 // _createButton(),
-                if (_canCreateTask) ...[
-                  const SizedBox(height: 18),
-                  _createButton(),
-                ],
-                const SizedBox(height: 22),
+                // if (_canCreateTask) ...[
+                //   const SizedBox(height: 18),
+                //   _createButton(),
+                // ],
+                // const SizedBox(height: 22),
                 Row(
                   children: [
                     const Expanded(
@@ -180,7 +213,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
                       ),
                     ),
                     Text(
-                      '${_visibleTasks.length} total',
+                      '${_tasks.length} total',
                       style: const TextStyle(
                         fontSize: 12,
                         color: AppColors.steel,
@@ -190,10 +223,11 @@ class _TaskListScreenState extends State<TaskListScreen> {
                 ),
                 const SizedBox(height: 12),
                 if (_loading)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 42),
-                    child: Center(child: CircularProgressIndicator()),
-                  )
+                  const SkeletonLoader(rows: 4)
+                // const Padding(
+                //   padding: EdgeInsets.symmetric(vertical: 42),
+                //   child: Center(child: CircularProgressIndicator()),
+                // )
                 else if (_error != null)
                   _messageCard(
                     icon: Icons.cloud_off_outlined,
@@ -203,14 +237,14 @@ class _TaskListScreenState extends State<TaskListScreen> {
                       child: const Text('Try again'),
                     ),
                   )
-                else if (_visibleTasks.isEmpty)
+                else if (_tasks.isEmpty)
                   _messageCard(
                     icon: Icons.task_alt_outlined,
                     message: 'No tasks yet. Create a task to get started.',
                   )
                 else
                   // ..._tasks.map(_taskCard),
-                  ..._visibleTasks.asMap().entries.map(
+                  ..._tasks.asMap().entries.map(
                     (entry) => _taskCard(
                       entry.value,
                       accent: entry.key.isEven
@@ -240,38 +274,6 @@ class _TaskListScreenState extends State<TaskListScreen> {
     );
   }
 
-  Widget _createButton() => SizedBox(
-    height: 56,
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: AppColors.buttonGradient,
-        borderRadius: BorderRadius.circular(15),
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(15),
-          onTap: _openCreateTask,
-          child: const Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.add_circle_outline, color: Colors.white),
-              SizedBox(width: 9),
-              Text(
-                'Create new task',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontFamily: AppFonts.display,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ),
-  );
-
   Widget _messageCard({
     required IconData icon,
     required String message,
@@ -293,52 +295,17 @@ class _TaskListScreenState extends State<TaskListScreen> {
     ),
   );
 
+  // New Card
   Widget _taskCard(Map<String, dynamic> task, {required Color accent}) {
-    final auth = context.watch<AuthProvider>();
-    final isHod = auth.role == AppRole.hod;
+    final title = _string(task['title'], fallback: 'Untitled');
+    final priority = _string(task['priority'], fallback: 'low');
 
-    final title = _string(task['title'], fallback: 'Untitled task');
-    final description = _string(task['description']);
-    final dueDate = _formatDate(task['due_date'] ?? task['dueDate']);
-    final priority = _string(task['priority'], fallback: 'medium');
-
-    // 1. assignments
-    final assignments = task['assignments'] is List
-        ? (task['assignments'] as List).whereType<Map>().toList()
-        : <Map>[];
-    final assignedTo = assignments
-        .map((a) => _string(a['assigned_to_name']))
-        .where((n) => n.isNotEmpty)
-        .join(', ');
-
-    // 2. children
-    final children = _childrenByParent[task['id']] ?? const [];
-    final isDelegated = children.isNotEmpty;
-    final delegatedTo = children
-        .expand((c) => (c['assignments'] as List? ?? []).whereType<Map>())
-        .map(
-          (a) =>
-              '${_string(a['assigned_to_name'])} (${_string(a['assigned_to_role'])})',
-        )
-        .join(', ');
-
-    // 3. status (needs both of the above)
-    final status = isDelegated
-        ? 'Delegated'
-        : _string(
-            task['status'] ??
-                (assignments.isNotEmpty ? assignments.first['status'] : null),
-          );
-
-    // ASM sees HOD name
-    final assignedBy = _string(
-      task['assigned_by_name'] ?? task['created_by_name'],
-    );
-
-    final personLabel = isHod ? 'Assigned to' : 'Received from';
-    final personName = isHod ? assignedTo : assignedBy;
-
-    final canAssign = !isHod &&  !_isSalesExecutive;
+     final assignedByMe = '${task['assigned_by']}' == _myId;
+    // print("assignedByMe is ${task['assigned_by']}");
+    // print("my id is ${_myId}");
+    final assignedTask = task['assignments'];
+    final assignedTo = assignedTask[0]['assigned_to_name'];
+    final assignedBy = assignedTask[0]['assigned_by_name'];
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -355,170 +322,145 @@ class _TaskListScreenState extends State<TaskListScreen> {
           ),
         ],
       ),
-      child: Material(
-        color: Colors.transparent,
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Column(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Title + Status
+          Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: const TextStyle(
-                        fontFamily: AppFonts.display,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
-                        color: AppColors.regionBlue,
-                      ),
-                    ),
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontFamily: AppFonts.display,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                    color: AppColors.regionBlue,
                   ),
-                  _tag(priority, AppColors.amberLight, AppColors.amberDark),
-                ],
-              ),
-              if (description.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                Text(description, style: const TextStyle(color: AppColors.ink)),
-              ],
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 6,
-                children: [
-                  if (dueDate.isNotEmpty)
-                    _tag(
-                      'Due $dueDate',
-                      AppColors.aiBlueBg,
-                      AppColors.regionBlue,
-                    ),
-                  if (status.isNotEmpty)
-                    _tag(status, AppColors.greenLight, AppColors.green),
-                ],
-              ),
-              if (personName.isNotEmpty) ...[
-                const SizedBox(height: 12),
-                const Divider(height: 1, color: Color(0xFFE9EEF7)),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 15,
-                      backgroundColor: AppColors.aiBlueBg,
-                      child: Text(
-                        personName[0].toUpperCase(),
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.regionBlue,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            personLabel,
-                            style: const TextStyle(
-                              fontSize: 10,
-                              color: AppColors.steel,
-                            ),
-                          ),
-                          const SizedBox(height: 1),
-                          Text(
-                            personName,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.ink,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    // Button  19-11-2026
-                    if (canAssign)
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: AppColors.buttonGradient,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Material(
-                            color: Colors.transparent,
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(10),
-                              onTap: () => _openCreateTask(task: task),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
-                                  vertical: 10,
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    const Icon(
-                                      Icons.person_add_alt_1_outlined,
-                                      size: 15,
-                                      color: AppColors.white,
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Text(
-                                      isDelegated ? 'Reassign' : 'Assign Task',
-                                      style: const TextStyle(
-                                        color: AppColors.white,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
                 ),
+              ),
+              const SizedBox(width: 8),
+              _tag(priority, AppColors.amberLight, AppColors.amberDark),
+            ],
+          ),
 
-                if (isDelegated) ...[
-                  const SizedBox(height: 10),
-                  Row(
+          const SizedBox(height: 12),
+          const Divider(height: 1, color: Color(0xFFE9EEF7)),
+          const SizedBox(height: 12),
+
+          // Assigned to / Assigned by + View button
+          Row(
+            children: [
+              if (assignedByMe) ...[
+                const Text(
+                  'Assigned to:',
+                  style: TextStyle(fontSize: 11, color: AppColors.steel),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Row(
                     children: [
-                      const Icon(
-                        Icons.subdirectory_arrow_right,
-                        size: 16,
-                        color: AppColors.steel,
+                      Tooltip(
+                        message: assignedTo,
+                        child: CircleAvatar(
+                          radius: 16,
+                          backgroundColor: AppColors.aiBlueBg,
+                          child: Text(
+                            assignedTo.isNotEmpty
+                                ? assignedTo[0].toUpperCase()
+                                : '?',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.regionBlue,
+                            ),
+                          ),
+                        ),
                       ),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'Delegated to $delegatedTo',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.regionBlue,
-                          ),
+                          assignedTo,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                     ],
                   ),
-                ],
+                ),
+              ] else ...[
+                const Text(
+                  'Assigned by:',
+                  style: TextStyle(fontSize: 11, color: AppColors.steel),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 15,
+                        backgroundColor: AppColors.aiBlueBg,
+                        child: Text(
+                          assignedBy.isNotEmpty
+                              ? assignedBy[0].toUpperCase()
+                              : '?',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.regionBlue,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          assignedBy,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
+
+              const SizedBox(width: 8),
+
+              // View button always on right
+              InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () => _openCreateTask(task: task),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.aiBlueBg,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: AppColors.regionBlue.withValues(alpha: 0.25),
+                    ),
+                  ),
+                  child: const Text(
+                    'View',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.regionBlue,
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
-        ),
+        ],
       ),
     );
   }
+
+  // Done
 
   Widget _tag(String text, Color background, Color foreground) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
