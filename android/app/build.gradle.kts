@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.kutchina"
+    namespace = "com.salespilotpro.app"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.kutchina"
+        applicationId = "com.salespilotpro.app"
         minSdk = flutter.minSdkVersion
         targetSdk = 34 
         versionCode = flutter.versionCode
