@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/provider/auth_provider.dart';
-import 'package:kutchina/core/services/target_milestone_notification_service.dart';
-import 'package:kutchina/module/salesModule/pages/dashboard/target_screen.dart';
-import 'package:kutchina/module/salesModule/pages/notification/notification.dart';
+import 'package:sales_pilot_pro/core/provider/auth_provider.dart';
+import 'package:sales_pilot_pro/core/services/target_milestone_notification_service.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/dashboard/target_screen.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/notification/notification.dart';
 import 'package:provider/provider.dart';
 
 class AdminServices {

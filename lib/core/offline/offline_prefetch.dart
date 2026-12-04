@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:kutchina/core/network/masters_api.dart';
-import 'package:kutchina/core/offline/connectivity_service.dart';
+import 'package:sales_pilot_pro/core/network/masters_api.dart';
+import 'package:sales_pilot_pro/core/offline/connectivity_service.dart';
 
 /// Warms the offline cache with everything the sales flows need for their
 /// dropdowns, so a field visit with no signal still has data even if the

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/auth/app_roles.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/module/dashboard/dashboard_controller.dart';
-import 'package:kutchina/module/dashboard/dashboard_profile.dart';
-import 'package:kutchina/module/dashboard/se_dashboard_controller.dart';
-import 'package:kutchina/module/salesModule/pages/order/new_order_sheet.dart';
-import 'package:kutchina/module/salesModule/pages/order/order_list_screen.dart';
-import 'package:kutchina/module/salesModule/pages/visits/new_visit.dart';
+import 'package:sales_pilot_pro/core/auth/app_roles.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/module/dashboard/dashboard_controller.dart';
+import 'package:sales_pilot_pro/module/dashboard/dashboard_profile.dart';
+import 'package:sales_pilot_pro/module/dashboard/se_dashboard_controller.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/order/new_order_sheet.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/order/order_list_screen.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/visits/new_visit.dart';
 
 class SeProfile extends DashboardProfile {
   @override

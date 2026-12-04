@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/network/masters_api.dart';
-import 'package:kutchina/core/services/location_service.dart';
-import 'package:kutchina/core/widgets/app_widgets.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/network/masters_api.dart';
+import 'package:sales_pilot_pro/core/services/location_service.dart';
+import 'package:sales_pilot_pro/core/widgets/app_widgets.dart';
 
 Future<bool> showCheckInRequiredDialog(BuildContext context) async {
   bool success = false;

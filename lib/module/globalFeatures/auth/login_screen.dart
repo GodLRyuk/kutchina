@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/auth/app_roles.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/offline/connectivity_service.dart';
-import 'package:kutchina/core/offline/offline_prefetch.dart';
-import 'package:kutchina/core/offline/sync_service.dart';
-import 'package:kutchina/core/provider/auth_provider.dart';
-import 'package:kutchina/core/services/api_services.dart';
-import 'package:kutchina/core/services/auth_api.dart';
-import 'package:kutchina/core/services/biometric_auth_service.dart';
-import 'package:kutchina/core/widgets/app_background.dart';
-import 'package:kutchina/core/widgets/app_bar.dart';
-import 'package:kutchina/core/widgets/app_widgets.dart';
-import 'package:kutchina/core/utils/responsive.dart';
+import 'package:sales_pilot_pro/core/auth/app_roles.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/offline/connectivity_service.dart';
+import 'package:sales_pilot_pro/core/offline/offline_prefetch.dart';
+import 'package:sales_pilot_pro/core/offline/sync_service.dart';
+import 'package:sales_pilot_pro/core/provider/auth_provider.dart';
+import 'package:sales_pilot_pro/core/services/api_services.dart';
+import 'package:sales_pilot_pro/core/services/auth_api.dart';
+import 'package:sales_pilot_pro/core/services/biometric_auth_service.dart';
+import 'package:sales_pilot_pro/core/widgets/app_background.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bar.dart';
+import 'package:sales_pilot_pro/core/widgets/app_widgets.dart';
+import 'package:sales_pilot_pro/core/utils/responsive.dart';
 import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -160,7 +160,8 @@ class _LoginScreenState extends State<LoginScreen> {
     }
 
     final ok = await BiometricAuthService.authenticate(
-      'Log in to Kutchina Sales Companion',
+      //'Log in to Kutchina Sales Companion',
+      'Log in to Sales Pilot Pro Companion',
     );
     if (!ok || !mounted) return;
 

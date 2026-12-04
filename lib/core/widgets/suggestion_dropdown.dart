@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/module/salesModule/models/product_model.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/module/salesModule/models/product_model.dart';
 
 class SuggestionDropdown extends StatelessWidget {
   final List<SuggestionModel> items;

@@ -1,19 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
 
 const Color _blue = AppColors.navActive;
 const Color _borderColor = AppColors.line;
 
 bool isTaskCreator(Map<String, dynamic> task, Object? currentUserId) {
   if (currentUserId == null) return false;
-  //print("task is this ***************************$task");
   final raw =
       task['created_by'] ?? '';
-      // task['created_by_id'] ??
-      // task['creator_id'] ??
-      // task['createdBy'];
-  //print("raw is this ***************************$raw");
   final creatorId = raw is Map ? (raw['id'] ?? raw['user_id']) : raw;
   if (creatorId == null) return false;
   return creatorId.toString() == currentUserId.toString();
@@ -22,7 +17,7 @@ bool isTaskCreator(Map<String, dynamic> task, Object? currentUserId) {
 // check is this task assigned to the logged-in user
 bool isTaskAssignee(Map<String, dynamic> task, Object? currentUserId) {
   final assignments = task['assignments'];
-  //print("assignments is this ***************************$assignments");
+ 
   if (currentUserId == null || assignments is! List) return false;
   return assignments.whereType<Map>().any(
     (a) => '${a['assigned_to']}' == '$currentUserId',
@@ -50,8 +45,8 @@ class ParentTaskCard extends StatefulWidget {
 class _ParentTaskCardState extends State<ParentTaskCard> {
   void initState() {
     super.initState();
-    print("updated state is this ${widget.task}");
-   // print("task is this ${widget.task}");
+    //print("updated state is this ${widget.task}");
+  
   }
 
   @override

@@ -1,4 +1,4 @@
-import 'package:kutchina/module/distributors/models/scheme_model.dart';
+import 'package:sales_pilot_pro/module/distributors/models/scheme_model.dart';
 
 class SchemeService {
   static Future<List<SchemeModel>> fetchSchemes() async{

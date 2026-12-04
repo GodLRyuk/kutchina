@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/constants/customePaint.dart';
-import 'package:kutchina/core/provider/auth_provider.dart';
-import 'package:kutchina/core/services/api_services.dart';
-import 'package:kutchina/core/utils/admin_widgets.dart';
-import 'package:kutchina/core/widgets/app_bottom_nav.dart';
-import 'package:kutchina/core/widgets/app_background.dart';
-import 'package:kutchina/core/widgets/app_bar.dart';
-import 'package:kutchina/core/widgets/skeleton_loader.dart';
-import 'package:kutchina/module/admin/detailsScreen/admin_product_detail_screen.dart';
-import 'package:kutchina/module/admin/admin_products_screen.dart';
-import 'package:kutchina/module/admin/detailsScreen/admin_region_detail_screen.dart';
-import 'package:kutchina/module/admin/admin_regions_screen.dart';
-import 'package:kutchina/module/admin/detailsScreen/admin_team_member_detail_screen.dart';
-import 'package:kutchina/module/admin/admin_team_screen.dart';
-import 'package:kutchina/core/services/admin_dashboard_api.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/constants/customePaint.dart';
+import 'package:sales_pilot_pro/core/provider/auth_provider.dart';
+import 'package:sales_pilot_pro/core/services/api_services.dart';
+import 'package:sales_pilot_pro/core/utils/admin_widgets.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bottom_nav.dart';
+import 'package:sales_pilot_pro/core/widgets/app_background.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bar.dart';
+import 'package:sales_pilot_pro/core/widgets/skeleton_loader.dart';
+import 'package:sales_pilot_pro/module/admin/detailsScreen/admin_product_detail_screen.dart';
+import 'package:sales_pilot_pro/module/admin/admin_products_screen.dart';
+import 'package:sales_pilot_pro/module/admin/detailsScreen/admin_region_detail_screen.dart';
+import 'package:sales_pilot_pro/module/admin/admin_regions_screen.dart';
+import 'package:sales_pilot_pro/module/admin/detailsScreen/admin_team_member_detail_screen.dart';
+import 'package:sales_pilot_pro/module/admin/admin_team_screen.dart';
+import 'package:sales_pilot_pro/core/services/admin_dashboard_api.dart';
 import 'package:provider/provider.dart';
 
 class AdminDashboard extends StatefulWidget {

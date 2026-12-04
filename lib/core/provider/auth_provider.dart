@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
-import 'package:kutchina/core/auth/app_roles.dart';
-import 'package:kutchina/core/offline/offline_store.dart';
-import 'package:kutchina/core/offline/sync_service.dart';
-import 'package:kutchina/core/services/api_services.dart';
-import 'package:kutchina/core/services/auth_api.dart';
+import 'package:sales_pilot_pro/core/auth/app_roles.dart';
+import 'package:sales_pilot_pro/core/offline/offline_store.dart';
+import 'package:sales_pilot_pro/core/offline/sync_service.dart';
+import 'package:sales_pilot_pro/core/services/api_services.dart';
+import 'package:sales_pilot_pro/core/services/auth_api.dart';
 
 class AuthProvider extends ChangeNotifier {
   KUser? _user;

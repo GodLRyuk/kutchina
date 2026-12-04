@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/auth/app_roles.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/provider/auth_provider.dart';
-import 'package:kutchina/core/widgets/coming_soon_tab.dart';
-import 'package:kutchina/module/admin/admin_products_screen.dart';
-import 'package:kutchina/module/admin/admin_team_screen.dart';
-import 'package:kutchina/module/admin/admin_dashboard.dart';
-import 'package:kutchina/module/admin/reports/reports_hub_screen.dart';
-import 'package:kutchina/module/dashboard/role_dashboard_screen.dart';
-import 'package:kutchina/module/distributors/pages/dashboard/dashboard_screen.dart';
-import 'package:kutchina/module/salesModule/pages/dashboard/dashboard_screen.dart';
-import 'package:kutchina/module/salesModule/pages/leads/leads_screen.dart';
-import 'package:kutchina/module/salesModule/pages/order/order_list_screen.dart';
-import 'package:kutchina/module/salesModule/pages/profile/profile.dart';
-import 'package:kutchina/module/salesModule/pages/profile/admin_profile.dart';
-import 'package:kutchina/module/salesModule/pages/task_management/task_list_screen.dart';
+import 'package:sales_pilot_pro/core/auth/app_roles.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/provider/auth_provider.dart';
+import 'package:sales_pilot_pro/core/widgets/coming_soon_tab.dart';
+import 'package:sales_pilot_pro/module/admin/admin_products_screen.dart';
+import 'package:sales_pilot_pro/module/admin/admin_team_screen.dart';
+import 'package:sales_pilot_pro/module/admin/admin_dashboard.dart';
+import 'package:sales_pilot_pro/module/admin/reports/reports_hub_screen.dart';
+import 'package:sales_pilot_pro/module/dashboard/role_dashboard_screen.dart';
+import 'package:sales_pilot_pro/module/distributors/pages/dashboard/dashboard_screen.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/dashboard/dashboard_screen.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/leads/leads_screen.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/order/order_list_screen.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/profile/profile.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/profile/admin_profile.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/task_management/task_list_screen.dart';
 import 'package:provider/provider.dart';
 
 class RoleTab {

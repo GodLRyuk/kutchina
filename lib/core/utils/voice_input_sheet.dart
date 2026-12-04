@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 import 'package:speech_to_text/speech_to_text.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
 
 class _Lang {
   final String label;

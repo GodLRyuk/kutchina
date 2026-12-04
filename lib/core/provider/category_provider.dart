@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart' hide Category;
-import 'package:kutchina/core/network/masters_api.dart';
+import 'package:sales_pilot_pro/core/network/masters_api.dart';
 
 enum CategoryLoadState { idle, loading, loaded, error }
 

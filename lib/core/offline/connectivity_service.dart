@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
-import 'package:kutchina/core/services/config.dart';
+import 'package:sales_pilot_pro/core/services/config.dart';
 
 /// Single source of truth for "can I talk to the server right now?".
 ///

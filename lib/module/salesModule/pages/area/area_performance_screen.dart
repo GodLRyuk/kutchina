@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/widgets/app_background.dart';
-import 'package:kutchina/core/widgets/app_bar.dart';
-import 'package:kutchina/module/salesModule/pages/area/area_feature_form_screen.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/widgets/app_background.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bar.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/area/area_feature_form_screen.dart';
 
 class AreaPerformanceScreen extends StatefulWidget {
   const AreaPerformanceScreen({super.key});

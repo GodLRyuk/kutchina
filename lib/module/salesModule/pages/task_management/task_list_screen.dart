@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:intl/intl.dart';
-import 'package:kutchina/core/auth/app_roles.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/provider/auth_provider.dart';
-import 'package:kutchina/core/services/api_services.dart';
-import 'package:kutchina/core/widgets/app_background.dart';
-import 'package:kutchina/core/widgets/app_bar.dart';
-import 'package:kutchina/core/widgets/app_bottom_nav.dart';
-import 'package:kutchina/core/widgets/skeleton_loader.dart';
-import 'package:kutchina/module/salesModule/pages/task_management/create_task.dart';
+import 'package:sales_pilot_pro/core/auth/app_roles.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/provider/auth_provider.dart';
+import 'package:sales_pilot_pro/core/services/api_services.dart';
+import 'package:sales_pilot_pro/core/widgets/app_background.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bar.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bottom_nav.dart';
+import 'package:sales_pilot_pro/core/widgets/skeleton_loader.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/task_management/create_task.dart';
 import 'package:provider/provider.dart';
 
 class TaskListScreen extends StatefulWidget {
@@ -54,25 +54,12 @@ class _TaskListScreenState extends State<TaskListScreen> {
     });
 
     try {
-      //final auth = context.read<AuthProvider>();
       final response = await ApiService.instance.get('/api/v1/task/tree/');
-
       final resp = response.data;
-      //List<dynamic> rows = [];
       if (!mounted) return;
-
       final mine = <Map<String, dynamic>>[];
-
-      // if (auth.role == AppRole.hod) {
-      //   for (final item in resp['data']) {
-      //     mine.add(Map<String, dynamic>.from(item as Map));
-      //     print("mine is $mine");
-      //   }
-      // }
-      //else {
       for (final item in resp['data']) {
         mine.add(Map<String, dynamic>.from(item as Map));
-        //}
       }
 
       mine.sort((a, b) => '${b['created_at']}'.compareTo('${a['created_at']}'));
@@ -99,39 +86,6 @@ class _TaskListScreenState extends State<TaskListScreen> {
       });
     }
   }
-
-  // ******************************************************
-  // Map<String, dynamic> _asStringMap(Map row) =>
-  //     row.map((key, value) => MapEntry(key.toString(), value));
-
-  /// Walks the whole tree and keeps the user's own tasks.
-  // void _collectMyTasks(
-  //   List<dynamic> rows,
-  //   String myId,
-  //   List<Map<String, dynamic>> out,
-  // ) {
-  //   for (final task in rows.whereType<Map>().map(_asStringMap)) {
-  //     if (_isMine(task, myId)) out.add(task);
-  //     // Nested lists: assignedToBm, assignedToSH, ...
-  //     task.forEach((key, value) {
-  //       final k = key.toLowerCase();
-  //       if (value is List && (k == 'children' || k.startsWith('assignedto'))) {
-  //         _collectMyTasks(value, myId, out);
-  //       }
-  //     });
-  //   }
-  // }
-
-  /// True when the user created the task or it is assigned to the user.
-  // bool _isMine(Map<String, dynamic> task, String myId) {
-  //   if (myId.isEmpty) return false;
-  //   if ('${task['created_by']}' == myId) return true;
-  //   final assignments = task['assignments'];
-  //   return assignments is List &&
-  //       assignments.whereType<Map>().any((a) => '${a['assigned_to']}' == myId);
-  // }
-
-  // ************************************************************
 
   Future<void> _openCreateTask({Map<String, dynamic>? task}) async {
     await Navigator.push(
@@ -224,10 +178,6 @@ class _TaskListScreenState extends State<TaskListScreen> {
                 const SizedBox(height: 12),
                 if (_loading)
                   const SkeletonLoader(rows: 4)
-                // const Padding(
-                //   padding: EdgeInsets.symmetric(vertical: 42),
-                //   child: Center(child: CircularProgressIndicator()),
-                // )
                 else if (_error != null)
                   _messageCard(
                     icon: Icons.cloud_off_outlined,
@@ -300,7 +250,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
     final title = _string(task['title'], fallback: 'Untitled');
     final priority = _string(task['priority'], fallback: 'low');
 
-     final assignedByMe = '${task['assigned_by']}' == _myId;
+    final assignedByMe = '${task['assigned_by']}' == _myId;
     // print("assignedByMe is ${task['assigned_by']}");
     // print("my id is ${_myId}");
     final assignedTask = task['assignments'];

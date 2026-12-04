@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/offline/connectivity_service.dart';
-import 'package:kutchina/core/offline/sync_service.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/offline/connectivity_service.dart';
+import 'package:sales_pilot_pro/core/offline/sync_service.dart';
 
 /// Wraps the whole app (via MaterialApp.builder) and shows a slim status
 /// strip on every screen while offline, or while queued items are waiting

@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:kutchina/core/offline/connectivity_service.dart';
-import 'package:kutchina/core/offline/offline_banner.dart';
-import 'package:kutchina/core/offline/pending_sync_screen.dart';
-import 'package:kutchina/core/offline/sync_service.dart';
-import 'package:kutchina/core/provider/app_providers.dart';
-import 'package:kutchina/core/services/api_services.dart';
-import 'package:kutchina/module/globalFeatures/otp/otp_screen.dart';
-import 'package:kutchina/module/salesModule/pages/features/feature_list_screen.dart';
-import 'package:kutchina/splash_screen.dart';
+import 'package:sales_pilot_pro/core/offline/connectivity_service.dart';
+import 'package:sales_pilot_pro/core/offline/offline_banner.dart';
+import 'package:sales_pilot_pro/core/offline/pending_sync_screen.dart';
+import 'package:sales_pilot_pro/core/offline/sync_service.dart';
+import 'package:sales_pilot_pro/core/provider/app_providers.dart';
+import 'package:sales_pilot_pro/core/services/api_services.dart';
+import 'package:sales_pilot_pro/module/globalFeatures/otp/otp_screen.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/features/feature_list_screen.dart';
+import 'package:sales_pilot_pro/splash_screen.dart';
 import 'package:provider/provider.dart';
 import 'core/constants/app_theme.dart';
-
 import 'module/dashboard/role_home.dart';
 import 'module/globalFeatures/auth/login_screen.dart';
 import 'module/globalFeatures/auth/register_screen.dart';
@@ -78,7 +77,8 @@ class KutchinaSalesApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       navigatorKey: appNavigatorKey,
-      title: 'kutchina Sales Companion',
+      //title: 'kutchina Sales Companion',
+      title: 'Sales Pilot Pro Companion',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       // Offline / syncing status strip on every screen.

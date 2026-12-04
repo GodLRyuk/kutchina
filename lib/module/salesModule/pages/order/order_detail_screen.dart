@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/widgets/app_widgets.dart';
-import 'package:kutchina/module/salesModule/models/order_model.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/widgets/app_widgets.dart';
+import 'package:sales_pilot_pro/module/salesModule/models/order_model.dart';
 
 class OrderDetailScreen extends StatelessWidget {
   final List<OrderEntry> orders;

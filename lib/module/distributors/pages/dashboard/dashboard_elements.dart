@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/widgets/admin_widget.dart';
-import 'package:kutchina/core/widgets/app_widgets.dart';
-import 'package:kutchina/module/distributors/pages/Offers_Schemes/offers_screen.dart';
-import 'package:kutchina/module/distributors/pages/order/new_order_screen.dart';
-import 'package:kutchina/module/distributors/pages/order/view_order_screen.dart';
-import 'package:kutchina/module/distributors/pages/supports/support_screen.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/widgets/admin_widget.dart';
+import 'package:sales_pilot_pro/core/widgets/app_widgets.dart';
+import 'package:sales_pilot_pro/module/distributors/pages/Offers_Schemes/offers_screen.dart';
+import 'package:sales_pilot_pro/module/distributors/pages/order/new_order_screen.dart';
+import 'package:sales_pilot_pro/module/distributors/pages/order/view_order_screen.dart';
+import 'package:sales_pilot_pro/module/distributors/pages/supports/support_screen.dart';
 
 
 class DistributorDashboardElements {

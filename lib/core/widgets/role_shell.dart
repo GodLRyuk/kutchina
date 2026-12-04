@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/widgets/app_bottom_nav.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bottom_nav.dart';
 
 /// Bottom-nav container shared by the Distributor, Sales Head and HOD homes.
 /// Tabs keep their state (IndexedStack) so scroll position and loaded data

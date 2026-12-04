@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/network/masters_api.dart';
-import 'package:kutchina/core/offline/sync_service.dart';
-import 'package:kutchina/core/provider/auth_provider.dart';
-import 'package:kutchina/core/services/api_services.dart';
-import 'package:kutchina/core/services/target_milestone_notification_service.dart';
-import 'package:kutchina/core/utils/dialog_box.dart';
-import 'package:kutchina/core/widgets/app_background.dart';
-import 'package:kutchina/core/widgets/app_bar.dart';
-import 'package:kutchina/core/widgets/app_widgets.dart';
-import 'package:kutchina/module/salesModule/models/product_model.dart';
-import 'package:kutchina/module/salesModule/pages/notification/notification.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/network/masters_api.dart';
+import 'package:sales_pilot_pro/core/offline/sync_service.dart';
+import 'package:sales_pilot_pro/core/provider/auth_provider.dart';
+import 'package:sales_pilot_pro/core/services/api_services.dart';
+import 'package:sales_pilot_pro/core/services/target_milestone_notification_service.dart';
+import 'package:sales_pilot_pro/core/utils/dialog_box.dart';
+import 'package:sales_pilot_pro/core/widgets/app_background.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bar.dart';
+import 'package:sales_pilot_pro/core/widgets/app_widgets.dart';
+import 'package:sales_pilot_pro/module/salesModule/models/product_model.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/notification/notification.dart';
 import 'package:provider/provider.dart';
 
 class CartScreen extends StatefulWidget {

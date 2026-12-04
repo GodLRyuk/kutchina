@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:kutchina/core/auth/app_roles.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/provider/auth_provider.dart';
-import 'package:kutchina/core/services/target_milestone_notification_service.dart';
-import 'package:kutchina/core/widgets/app_background.dart';
-import 'package:kutchina/core/widgets/app_bar.dart';
-import 'package:kutchina/core/widgets/coming_soon_tab.dart';
-import 'package:kutchina/module/dashboard/dashboard_controller.dart';
-import 'package:kutchina/module/dashboard/dashboard_profile.dart';
-import 'package:kutchina/module/dashboard/dashboard_profile_factory.dart';
-import 'package:kutchina/module/distributors/pages/dashboard/dashboard_screen.dart';
-import 'package:kutchina/module/salesModule/pages/dashboard/dashboard_screen.dart';
-import 'package:kutchina/module/salesModule/pages/notification/notification.dart';
+import 'package:sales_pilot_pro/core/auth/app_roles.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/provider/auth_provider.dart';
+import 'package:sales_pilot_pro/core/services/target_milestone_notification_service.dart';
+import 'package:sales_pilot_pro/core/widgets/app_background.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bar.dart';
+import 'package:sales_pilot_pro/core/widgets/coming_soon_tab.dart';
+import 'package:sales_pilot_pro/module/dashboard/dashboard_controller.dart';
+import 'package:sales_pilot_pro/module/dashboard/dashboard_profile.dart';
+import 'package:sales_pilot_pro/module/dashboard/dashboard_profile_factory.dart';
+import 'package:sales_pilot_pro/module/distributors/pages/dashboard/dashboard_screen.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/dashboard/dashboard_screen.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/notification/notification.dart';
 import 'package:provider/provider.dart';
 
 class RoleDashboardScreen extends StatefulWidget {

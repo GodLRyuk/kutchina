@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/services/target_milestone_notification_service.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/services/target_milestone_notification_service.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key, required this.notifications});

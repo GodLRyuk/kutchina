@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/offline/connectivity_service.dart';
-import 'package:kutchina/core/offline/offline_store.dart';
-import 'package:kutchina/core/offline/sync_service.dart';
-import 'package:kutchina/core/widgets/skeleton_loader.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/offline/connectivity_service.dart';
+import 'package:sales_pilot_pro/core/offline/offline_store.dart';
+import 'package:sales_pilot_pro/core/offline/sync_service.dart';
+import 'package:sales_pilot_pro/core/widgets/skeleton_loader.dart';
 
 /// Lists everything saved on the phone that has not reached the server yet.
 /// Failed items (server rejected them) can be retried or discarded.

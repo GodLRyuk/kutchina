@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/utils/voice_input_sheet.dart';
-import 'package:kutchina/core/widgets/app_widgets.dart';
-import 'package:kutchina/module/salesModule/models/product_model.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/utils/voice_input_sheet.dart';
+import 'package:sales_pilot_pro/core/widgets/app_widgets.dart';
+import 'package:sales_pilot_pro/module/salesModule/models/product_model.dart';
 
 class NoteSheet extends StatefulWidget {
   final String initialText;

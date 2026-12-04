@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/provider/auth_provider.dart';
-import 'package:kutchina/core/services/target_milestone_notification_service.dart';
-import 'package:kutchina/core/utils/admin_services.dart';
-import 'package:kutchina/core/widgets/app_background.dart';
-import 'package:kutchina/core/widgets/app_bar.dart';
-import 'package:kutchina/core/widgets/app_bottom_nav.dart';
-import 'package:kutchina/core/widgets/skeleton_loader.dart';
-import 'package:kutchina/module/distributors/pages/dashboard/dashboard_elements.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/provider/auth_provider.dart';
+import 'package:sales_pilot_pro/core/services/target_milestone_notification_service.dart';
+import 'package:sales_pilot_pro/core/utils/admin_services.dart';
+import 'package:sales_pilot_pro/core/widgets/app_background.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bar.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bottom_nav.dart';
+import 'package:sales_pilot_pro/core/widgets/skeleton_loader.dart';
+import 'package:sales_pilot_pro/module/distributors/pages/dashboard/dashboard_elements.dart';
 import 'package:provider/provider.dart';
 
 class DistributorDashboard extends StatefulWidget {

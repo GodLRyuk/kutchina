@@ -1,13 +1,13 @@
 import 'dart:math' as math;
 
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/services/api_services.dart';
-import 'package:kutchina/core/services/report_api.dart';
-import 'package:kutchina/core/widgets/app_background.dart';
-import 'package:kutchina/core/widgets/app_bar.dart';
-import 'package:kutchina/core/widgets/app_widgets.dart';
-import 'package:kutchina/core/widgets/skeleton_loader.dart';
-import 'package:kutchina/module/admin/reports/report_models.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/services/api_services.dart';
+import 'package:sales_pilot_pro/core/services/report_api.dart';
+import 'package:sales_pilot_pro/core/widgets/app_background.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bar.dart';
+import 'package:sales_pilot_pro/core/widgets/app_widgets.dart';
+import 'package:sales_pilot_pro/core/widgets/skeleton_loader.dart';
+import 'package:sales_pilot_pro/module/admin/reports/report_models.dart';
 import 'package:flutter/material.dart';
 
 const bool _kShowPlaceholders = false;

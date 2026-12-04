@@ -1,5 +1,5 @@
-import 'package:kutchina/core/services/admin_dashboard_api.dart';
-import 'package:kutchina/module/dashboard/dashboard_controller.dart';
+import 'package:sales_pilot_pro/core/services/admin_dashboard_api.dart';
+import 'package:sales_pilot_pro/module/dashboard/dashboard_controller.dart';
 
 class SeDashboardController extends DashboardController {
   bool _loading = true;

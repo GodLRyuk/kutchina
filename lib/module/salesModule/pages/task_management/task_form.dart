@@ -1,16 +1,16 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/network/masters_api.dart';
-import 'package:kutchina/core/provider/auth_provider.dart';
-import 'package:kutchina/core/services/api_services.dart';
-import 'package:kutchina/core/widgets/app_background.dart';
-import 'package:kutchina/core/widgets/app_bar.dart';
-import 'package:kutchina/core/widgets/app_bottom_nav.dart';
-import 'package:kutchina/core/widgets/app_widgets.dart';
-import 'package:kutchina/module/salesModule/pages/task_management/assign_task_form.dart';
-import 'package:kutchina/module/salesModule/pages/task_management/status_update.dart';
-import 'package:kutchina/module/salesModule/pages/task_management/task_card.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/network/masters_api.dart';
+import 'package:sales_pilot_pro/core/provider/auth_provider.dart';
+import 'package:sales_pilot_pro/core/services/api_services.dart';
+import 'package:sales_pilot_pro/core/widgets/app_background.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bar.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bottom_nav.dart';
+import 'package:sales_pilot_pro/core/widgets/app_widgets.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/task_management/assign_task_form.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/task_management/status_update.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/task_management/task_card.dart';
 import 'package:provider/provider.dart';
 
 class TaskForm extends StatefulWidget {
@@ -240,61 +240,66 @@ class _TaskFormState extends State<TaskForm> {
           padding: EdgeInsets.only(
             top: MediaQuery.paddingOf(context).top + kToolbarHeight,
           ),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // 1. Parent task card
-                if (_isSubTask)
-                  ParentTaskCard(
-                    task: _currentTask,
-                    onAssign: _showForm ? null : _openCreateForm,
-                    onEdit: (_showForm || !isTaskCreator(_currentTask, myId))
-                        ? null
-                        : () => _openEditForm(_currentTask),
-                    onUpdateStatus:
-                        (!_showForm && isTaskAssignee(_currentTask, myId))
-                        ? () => showUpdateStatusDialog(context, _currentTask)
-                        : null,
-                   
-                  ),
-
-                // 2. Assign / edit task form
-                if (formVisible) ...[
-                  if (_isSubTask) const SizedBox(height: 16),
-                  AssignTaskForm(
-                    editingTask: _editingTask,
-                    parentId: _parentId,
-                    isSubTask: _isSubTask,
-                    initialAssignees: _initialAssignees,
-                    onSaved: _onSaved,
-                    onCancel: _onCancel,
-                  ),
-                ],
-
-                // 3. Sub task tree
-                if (_isSubTask && _subTasks.isNotEmpty && !_showForm) ...[
-                  _subTaskHeader(),
-                  for (var i = 0; i < _subTasks.length; i++)
-                    _treeRow(
-                      SubTaskCard(
-                        task: _subTasks[i],
-                        onEdit: isTaskCreator(_subTasks[i], myId)
-                            ? () => _openEditForm(_subTasks[i])
-                            : null,
-                        onUpdateStatus: isTaskAssignee(_subTasks[i], myId)
-                            ? () =>
-                                  showUpdateStatusDialog(context, _subTasks[i])
-                            : null,
-                      ),
-                      depth: _depthOf(i),
-                      continues: [
-                        for (var k = 0; k <= _depthOf(i); k++) _hasNext(i, k),
-                      ],
+          child: RefreshIndicator(
+            color: AppColors.regionBlue,
+            onRefresh: _loadSubTasks,
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // 1. Parent task card
+                  if (_isSubTask)
+                    ParentTaskCard(
+                      task: _currentTask,
+                      onAssign: _showForm ? null : _openCreateForm,
+                      onEdit: (_showForm || !isTaskCreator(_currentTask, myId))
+                          ? null
+                          : () => _openEditForm(_currentTask),
+                      onUpdateStatus:
+                          (!_showForm && isTaskAssignee(_currentTask, myId))
+                          ? () => showUpdateStatusDialog(context, _currentTask)
+                          : null,
+                     
                     ),
+            
+                  // 2. Assign / edit task form
+                  if (formVisible) ...[
+                    if (_isSubTask) const SizedBox(height: 16),
+                    AssignTaskForm(
+                      editingTask: _editingTask,
+                      parentId: _parentId,
+                      isSubTask: _isSubTask,
+                      initialAssignees: _initialAssignees,
+                      onSaved: _onSaved,
+                      onCancel: _onCancel,
+                    ),
+                  ],
+            
+                  // 3. Sub task tree
+                  if (_isSubTask && _subTasks.isNotEmpty && !_showForm) ...[
+                    _subTaskHeader(),
+                    for (var i = 0; i < _subTasks.length; i++)
+                      _treeRow(
+                        SubTaskCard(
+                          task: _subTasks[i],
+                          onEdit: isTaskCreator(_subTasks[i], myId)
+                              ? () => _openEditForm(_subTasks[i])
+                              : null,
+                          onUpdateStatus: isTaskAssignee(_subTasks[i], myId)
+                              ? () =>
+                                    showUpdateStatusDialog(context, _subTasks[i])
+                              : null,
+                        ),
+                        depth: _depthOf(i),
+                        continues: [
+                          for (var k = 0; k <= _depthOf(i); k++) _hasNext(i, k),
+                        ],
+                      ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

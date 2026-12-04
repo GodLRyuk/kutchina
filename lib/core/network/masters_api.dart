@@ -1,12 +1,12 @@
 import 'dart:convert';
-import 'package:kutchina/core/offline/connectivity_service.dart';
-import 'package:kutchina/core/offline/offline_store.dart';
-import 'package:kutchina/core/offline/sync_service.dart';
-import 'package:kutchina/core/services/api_services.dart';
-import 'package:kutchina/core/services/location_service.dart';
-import 'package:kutchina/module/salesModule/models/order_model.dart';
-import 'package:kutchina/module/salesModule/models/product_model.dart';
-import 'package:kutchina/module/salesModule/models/visit_model.dart';
+import 'package:sales_pilot_pro/core/offline/connectivity_service.dart';
+import 'package:sales_pilot_pro/core/offline/offline_store.dart';
+import 'package:sales_pilot_pro/core/offline/sync_service.dart';
+import 'package:sales_pilot_pro/core/services/api_services.dart';
+import 'package:sales_pilot_pro/core/services/location_service.dart';
+import 'package:sales_pilot_pro/module/salesModule/models/order_model.dart';
+import 'package:sales_pilot_pro/module/salesModule/models/product_model.dart';
+import 'package:sales_pilot_pro/module/salesModule/models/visit_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Distributor {

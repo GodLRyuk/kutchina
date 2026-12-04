@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/widgets/app_background.dart';
-import 'package:kutchina/core/widgets/app_bar.dart';
+import 'package:sales_pilot_pro/core/widgets/app_background.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bar.dart';
 import 'area_feature_form_elements.dart';
 
 enum AreaFeature {

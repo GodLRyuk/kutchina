@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/auth/app_roles.dart';
-import 'package:kutchina/core/provider/auth_provider.dart';
-import 'package:kutchina/core/widgets/app_bottom_nav.dart';
-import 'package:kutchina/core/widgets/role_shell.dart';
-import 'package:kutchina/module/admin/admin_dashboard.dart';
+import 'package:sales_pilot_pro/core/auth/app_roles.dart';
+import 'package:sales_pilot_pro/core/provider/auth_provider.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bottom_nav.dart';
+import 'package:sales_pilot_pro/core/widgets/role_shell.dart';
+import 'package:sales_pilot_pro/module/admin/admin_dashboard.dart';
 import 'package:provider/provider.dart';
 
 class RoleHome extends StatelessWidget {

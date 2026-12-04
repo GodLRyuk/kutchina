@@ -1,4 +1,4 @@
-import 'package:kutchina/core/network/masters_api.dart';
+import 'package:sales_pilot_pro/core/network/masters_api.dart';
 
 class CategoryModel {
   static List<String> categories = [];

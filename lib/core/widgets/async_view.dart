@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/services/api_services.dart';
-import 'package:kutchina/core/widgets/skeleton_loader.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/services/api_services.dart';
+import 'package:sales_pilot_pro/core/widgets/skeleton_loader.dart';
 
 /// Loads data once, shows spinner / error with Retry / pull-to-refresh.
 /// Used by every new tab so loading behaviour is identical everywhere.

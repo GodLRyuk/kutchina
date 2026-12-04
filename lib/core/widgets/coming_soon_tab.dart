@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/widgets/app_bar.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/widgets/app_bar.dart';
 
 class ComingSoonTab extends StatelessWidget {
   final String title;

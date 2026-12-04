@@ -1,4 +1,4 @@
-import 'package:kutchina/module/distributors/pages/Offers_Schemes/offers_elements.dart';
+import 'package:sales_pilot_pro/module/distributors/pages/Offers_Schemes/offers_elements.dart';
 
 class SchemeModel {
   final String id;

@@ -6,9 +6,9 @@ import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:kutchina/core/offline/connectivity_service.dart';
-import 'package:kutchina/core/offline/offline_store.dart';
-import 'package:kutchina/core/services/config.dart';
+import 'package:sales_pilot_pro/core/offline/connectivity_service.dart';
+import 'package:sales_pilot_pro/core/offline/offline_store.dart';
+import 'package:sales_pilot_pro/core/services/config.dart';
 
 class ApiException implements Exception {
   final String message;

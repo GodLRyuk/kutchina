@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/services/admin_dashboard_api.dart';
-import 'package:kutchina/core/utils/admin_services.dart';
-import 'package:kutchina/core/utils/speedometer.dart';
-import 'package:kutchina/core/widgets/admin_widget.dart';
-import 'package:kutchina/core/widgets/app_widgets.dart';
-import 'package:kutchina/core/widgets/skeleton_loader.dart';
-import 'package:kutchina/module/salesModule/models/visit_model.dart';
-import 'package:kutchina/module/salesModule/pages/area/area_performance_screen.dart';
-import 'package:kutchina/module/salesModule/pages/features/feature_list_screen.dart';
-import 'package:kutchina/module/salesModule/pages/order/new_order_sheet.dart';
-import 'package:kutchina/module/salesModule/pages/order/order_list_screen.dart';
-import 'package:kutchina/module/salesModule/pages/task_management/task_list_screen.dart';
-import 'package:kutchina/module/salesModule/pages/visits/new_visit.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/services/admin_dashboard_api.dart';
+import 'package:sales_pilot_pro/core/utils/admin_services.dart';
+import 'package:sales_pilot_pro/core/utils/speedometer.dart';
+import 'package:sales_pilot_pro/core/widgets/admin_widget.dart';
+import 'package:sales_pilot_pro/core/widgets/app_widgets.dart';
+import 'package:sales_pilot_pro/core/widgets/skeleton_loader.dart';
+import 'package:sales_pilot_pro/module/salesModule/models/visit_model.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/area/area_performance_screen.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/features/feature_list_screen.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/order/new_order_sheet.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/order/order_list_screen.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/task_management/task_list_screen.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/visits/new_visit.dart';
 
 class DashboardElements {
   static Widget topModule(BuildContext context) {

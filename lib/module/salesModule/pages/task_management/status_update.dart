@@ -1,15 +1,13 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/network/masters_api.dart';
-import 'package:kutchina/core/services/api_services.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/network/masters_api.dart';
+import 'package:sales_pilot_pro/core/services/api_services.dart';
 
 const accent = AppColors.buttonGradientStart;
 
 void showUpdateStatusDialog(BuildContext context, Map<String, dynamic> task) {
-  // print("Task receive in status update page ${task}");
-//   const encoder = JsonEncoder.withIndent('  ');
-// print("Task receive in status update page:\n${encoder.convert(task)}");
+  
   showDialog(
     context: context,
     builder: (_) => UpdateStatusDialog(task: task),

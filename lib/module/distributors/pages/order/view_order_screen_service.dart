@@ -1,4 +1,4 @@
-import 'package:kutchina/module/distributors/models/orders_model.dart';
+import 'package:sales_pilot_pro/module/distributors/models/orders_model.dart';
 
 final List<OrdersModel> staticOrders = [
   OrdersModel(

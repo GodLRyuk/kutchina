@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/auth/app_roles.dart';
-import 'package:kutchina/module/dashboard/dashboard_controller.dart';
+import 'package:sales_pilot_pro/core/auth/app_roles.dart';
+import 'package:sales_pilot_pro/module/dashboard/dashboard_controller.dart';
 
 class QuickActionItem {
   final IconData icon;

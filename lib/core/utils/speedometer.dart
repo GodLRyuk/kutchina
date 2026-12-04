@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
 
 class SpeedoPainter extends CustomPainter {
   final double percent; // 0.0 - 1.0

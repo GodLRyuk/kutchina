@@ -1,45 +1,15 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:kutchina/core/auth/app_roles.dart';
-import 'package:kutchina/core/constants/app_theme.dart';
-import 'package:kutchina/core/network/masters_api.dart';
-import 'package:kutchina/core/services/api_services.dart';
-import 'package:kutchina/core/widgets/app_background.dart';
-import 'package:kutchina/core/widgets/form_widgets.dart';
+import 'package:sales_pilot_pro/core/auth/app_roles.dart';
+import 'package:sales_pilot_pro/core/constants/app_theme.dart';
+import 'package:sales_pilot_pro/core/network/masters_api.dart';
+import 'package:sales_pilot_pro/core/services/api_services.dart';
+import 'package:sales_pilot_pro/core/widgets/app_background.dart';
+import 'package:sales_pilot_pro/core/widgets/form_widgets.dart';
 
 class TaskElement {
   TaskElement._();
-
-  // static Widget taskElementTopHeader({bool isEditMode = false}) {
-  //   return Container(
-  //     padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 20),
-  //     decoration: BoxDecoration(
-  //       gradient: AppColors.buttonGradient,
-  //       borderRadius: BorderRadius.circular(22),
-  //     ),
-  //     child: Column(
-  //       crossAxisAlignment: CrossAxisAlignment.start,
-  //       children: [
-  //         Text(
-  //           'Create Task',
-  //           style: TextStyle(
-  //             color: Colors.white,
-  //             fontFamily: AppFonts.display,
-  //             fontSize: 22,
-  //             fontWeight: FontWeight.bold,
-  //           ),
-  //         ),
-  //         SizedBox(height: 7),
-  //         Text(
-  //           'Assign work and track the next steps',
-  //           style: TextStyle(color: Colors.white, fontSize: 15),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
-
   static Widget taskElementSummaryCard(
     Map<String, dynamic> task, {
     VoidCallback? onReassign,

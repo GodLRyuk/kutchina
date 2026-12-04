@@ -3,12 +3,12 @@ import 'dart:math';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
-import 'package:kutchina/core/offline/connectivity_service.dart';
-import 'package:kutchina/core/offline/offline_store.dart';
-import 'package:kutchina/core/services/api_services.dart';
-import 'package:kutchina/core/services/auth_api.dart';
-import 'package:kutchina/core/services/biometric_auth_service.dart';
-import 'package:kutchina/core/services/location_address_service.dart';
+import 'package:sales_pilot_pro/core/offline/connectivity_service.dart';
+import 'package:sales_pilot_pro/core/offline/offline_store.dart';
+import 'package:sales_pilot_pro/core/services/api_services.dart';
+import 'package:sales_pilot_pro/core/services/auth_api.dart';
+import 'package:sales_pilot_pro/core/services/biometric_auth_service.dart';
+import 'package:sales_pilot_pro/core/services/location_address_service.dart';
 
 /// Outcome of [SyncService.submitOrQueue].
 enum SubmitResult { sent, queued }
