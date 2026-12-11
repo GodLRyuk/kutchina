@@ -7,7 +7,6 @@ import 'package:sales_pilot_pro/core/services/api_services.dart';
 const accent = AppColors.buttonGradientStart;
 
 void showUpdateStatusDialog(BuildContext context, Map<String, dynamic> task) {
-  
   showDialog(
     context: context,
     builder: (_) => UpdateStatusDialog(task: task),
@@ -100,31 +99,36 @@ class _UpdateStatusDialogState extends State<UpdateStatusDialog> {
   }
 
   String _fmt(DateTime d) =>
-      '${d.day.toString().padLeft(2, '0')}-${d.month.toString().padLeft(2, '0')}-${d.year}';
+          '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
   void _close() => Navigator.of(context).pop();
 
   Map<String, dynamic> get _submissionData => {
-        'dispositionId': selectedDispositionId,
-        'subDispositionId': selectedSubId,
-        'followUpDate': followUpDate?.toIso8601String(),
-        'changingReason': changingReasonController.text.trim(),
-      };
+    'disposition_id': selectedDispositionId,
+    'sub_disposition_id': selectedSubId,
+    'follow_up_date': followUpDate == null ? null : _fmt(followUpDate!),
+    'follow_reason': changingReasonController.text.trim(),
+  };
 
   Future<void> _submit() async {
+    print("date is ${followUpDate}");
     setState(() => submitting = true);
     try {
       if (!mounted) return;
       final response = await ApiService.instance.patch(
-              '/api/v1/task/tasks/${widget.task['id'] }/',
-              data: _submissionData,
-            );
-        if(response.statusCode == 200){
-          print("Status update successful");
-        }
-        else{
-          print("Status update failed with status code: ${response.statusCode}");
-        }
+        '/api/v1/task/tasks/${widget.task['id']}/status/',
+        data: _submissionData,
+      );
+      if (response.statusCode == 200) {
+        print("Status update successful");
+        Navigator.of(context).pop(true);
+      } else {
+        setState(() {
+          submitting = false; 
+          //error = 'Status update failed (${response.statusCode})';
+        });
+        
+      }
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -132,6 +136,7 @@ class _UpdateStatusDialogState extends State<UpdateStatusDialog> {
         error = e.toString();
       });
     }
+
   }
 
   @override
@@ -219,7 +224,7 @@ class _UpdateStatusDialogState extends State<UpdateStatusDialog> {
                             ),
                             dropdownStyleData: DropdownStyleData(
                               maxHeight: 250,
-                             // width: 300,
+                              // width: 300,
                               offset: const Offset(0, -4),
                               decoration: BoxDecoration(
                                 color: AppColors.white,
