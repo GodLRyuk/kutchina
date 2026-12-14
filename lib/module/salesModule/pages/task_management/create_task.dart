@@ -44,7 +44,6 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
   Widget build(BuildContext context) {
     if (!_hasTask) return TaskForm(showBottomNav: widget.showBottomNav);
 
-    
     final auth = context.watch<AuthProvider>();
     final isSalesExecutive = auth.role == AppRole.salesExec;
 
@@ -75,8 +74,10 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
             child: TaskElement.taskElementSummaryCard(
               widget.task!,
-              buttonText:isSalesExecutive ? 'Update Status' : 'View Task Flow',
-               onReassign: () => isSalesExecutive ? showUpdateStatusDialog(context, widget.task!): _openForm(context),
+              buttonText: isSalesExecutive ? 'Update Status' : 'View Task Flow',
+              onReassign: () => isSalesExecutive
+                  ? showUpdateStatusDialog(context, widget.task!)
+                  : _openForm(context),
               //onReassign: () => _openForm(context),
             ),
           ),

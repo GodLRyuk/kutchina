@@ -21,6 +21,7 @@ class OfflinePrefetch {
         _safe(MastersApi.fetchDistributors),
         _safe(MastersApi.fetchRetailers),
         _safe(MastersApi.fetchCategories),
+        _safe(MastersApi.fetchLocations),
         _safe(MastersApi.fetchChannels),
         _safe(MastersApi.fetchZones),
         _safe(MastersApi.fetchProducts),

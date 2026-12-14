@@ -35,6 +35,23 @@ class Retailer {
   }
 }
 
+class LocationDistributorMapping {
+  final Distributor distributor;
+  final Retailer retailer;
+  final String locationName;
+
+  LocationDistributorMapping.fromJson(Map<String, dynamic> json)
+    : distributor = Distributor.fromJson({
+        'id': json['distributor'],
+        'name': json['distributor_name'],
+      }),
+      retailer = Retailer.fromJson({
+        'id': json['retailer'],
+        'name': json['retailer_name'],
+      }),
+      locationName = json['location_name']?.toString().trim() ?? '';
+}
+
 class Category {
   final String id;
   final String name;
@@ -43,6 +60,20 @@ class Category {
   factory Category.fromJson(Map<String, dynamic> json) {
     return Category(
       id: (json['id'] ?? '').toString(),
+      name: json['name']?.toString().trim() ?? '',
+    );
+  }
+}
+
+class MasterLocation {
+  final String id;
+  final String name;
+
+  const MasterLocation({required this.id, required this.name});
+
+  factory MasterLocation.fromJson(Map<String, dynamic> json) {
+    return MasterLocation(
+      id: json['id']?.toString() ?? '',
       name: json['name']?.toString().trim() ?? '',
     );
   }
@@ -377,6 +408,25 @@ class MastersApi {
         .toList();
   }
 
+  static Future<List<LocationDistributorMapping>>
+  fetchLocationDistributorMappings(int locationId) async {
+    final res = await ApiService.instance.getCached(
+      '/api/v1/masters/location-distributors-mapping/',
+      queryParams: {'location_id': locationId},
+    );
+    final raw = res.data;
+    final rows = raw is Map ? raw['data'] : null;
+    if (raw is! Map || raw['success'] == false || rows is! List) {
+      throw ApiException('Unable to load distributor and retailer mappings');
+    }
+
+    return rows
+        .whereType<Map<String, dynamic>>()
+        .where((row) => row['is_active'] != false)
+        .map(LocationDistributorMapping.fromJson)
+        .toList();
+  }
+
   static Future<List<Category>> fetchCategories() async {
     final res = await ApiService.instance.getCached(
       '/api/v1/masters/categories/',
@@ -389,6 +439,20 @@ class MastersApi {
     return list
         .whereType<Map<String, dynamic>>()
         .map(Category.fromJson)
+        .toList();
+  }
+
+  static Future<List<MasterLocation>> fetchLocations() async {
+    final res = await ApiService.instance.getCached(
+      '/api/v1/masters/locations/',
+    );
+    final raw = res.data;
+    final rows = raw is Map ? raw['data'] ?? raw['results'] : raw;
+    if (rows is! List) return const [];
+
+    return rows
+        .whereType<Map<String, dynamic>>()
+        .map(MasterLocation.fromJson)
         .toList();
   }
 
@@ -479,8 +543,35 @@ class OrderService {
     return AnnualTarget.fromAssignments(targets, userId: userId, year: year);
   }
 
+  static const _targetsPath = '/api/v1/orders/target/';
+
+  static Future<SubmitResult> createTarget({
+    required String userId,
+    required int distributorId,
+    required int retailerId,
+    required int categoryId,
+    required int locationId,
+    required String amount,
+    required String fyDate,
+  }) {
+    return SyncService.instance.submitOrQueue(
+      kind: 'target',
+      label: 'Sales target for $userId',
+      path: _targetsPath,
+      body: {
+        'user_id': userId,
+        'distributor_id': distributorId,
+        'retailer_id': retailerId,
+        'category_id': categoryId,
+        'location_id': locationId,
+        'amount': amount,
+        'FY_date': fyDate,
+      },
+    );
+  }
+
   static Future<List<TargetAssignment>> fetchAllTargets() async {
-    final res = await ApiService.instance.getCached('/api/v1/orders/target/');
+    final res = await ApiService.instance.getCached(_targetsPath);
     final raw = res.data;
     final responseData = raw is Map ? raw['data'] ?? raw : raw;
     final rows = responseData is List
@@ -778,9 +869,24 @@ class TargetAssignment {
       // ),
       userId: (user['id'] ?? json['user_id'] ?? '').toString(),
 
-      retailerName: (retailer['name'] ?? '').toString(),
-      categoryName: (category['name'] ?? '').toString(),
-      locationName: (location['name'] ?? '').toString(),
+      retailerName:
+          (retailer['name'] ??
+                  json['retailer_name'] ??
+                  json['retailer_id'] ??
+                  '')
+              .toString(),
+      categoryName:
+          (category['name'] ??
+                  json['category_name'] ??
+                  json['category_id'] ??
+                  '')
+              .toString(),
+      locationName:
+          (location['name'] ??
+                  json['location_name'] ??
+                  json['location_id'] ??
+                  '')
+              .toString(),
     );
   }
 }
@@ -1003,6 +1109,34 @@ class VisitService {
     });
 
     return visits;
+  }
+}
+
+class TasksApi {
+  TasksApi._();
+
+  static const _path = '/api/v1/task/tasks/';
+
+  static Future<List<Map<String, dynamic>>> fetchTasks() async {
+    final response = await ApiService.instance.getCached(_path);
+    final data = response.data;
+    final rows = data is Map
+        ? data['results'] ?? data['tasks'] ?? data['data']
+        : data;
+    if (rows is! List) return const [];
+    return rows
+        .whereType<Map>()
+        .map((row) => row.map((key, value) => MapEntry(key.toString(), value)))
+        .toList();
+  }
+
+  static Future<SubmitResult> createTask(Map<String, dynamic> payload) {
+    return SyncService.instance.submitOrQueue(
+      kind: 'task',
+      label: 'Task: ${payload['title']}',
+      path: _path,
+      body: payload,
+    );
   }
 }
 

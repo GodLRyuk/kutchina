@@ -7,6 +7,7 @@ import 'package:sales_pilot_pro/core/network/masters_api.dart';
 import 'package:sales_pilot_pro/core/services/api_services.dart';
 import 'package:sales_pilot_pro/core/widgets/app_background.dart';
 import 'package:sales_pilot_pro/core/widgets/form_widgets.dart';
+import 'package:sales_pilot_pro/core/widgets/management_form.dart';
 
 class TaskElement {
   TaskElement._();
@@ -348,18 +349,7 @@ class TaskElement {
 
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 21, 18, 22),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.78),
-        border: Border.all(color: const Color(0xFFE6E4E5)),
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x100B2752),
-            blurRadius: 18,
-            offset: Offset(0, 7),
-          ),
-        ],
-      ),
+      decoration: ManagementFormFields.panelDecoration,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

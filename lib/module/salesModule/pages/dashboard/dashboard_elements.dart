@@ -11,6 +11,7 @@ import 'package:sales_pilot_pro/module/salesModule/pages/area/area_performance_s
 import 'package:sales_pilot_pro/module/salesModule/pages/features/feature_list_screen.dart';
 import 'package:sales_pilot_pro/module/salesModule/pages/order/new_order_sheet.dart';
 import 'package:sales_pilot_pro/module/salesModule/pages/order/order_list_screen.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/target_pricing/target_pricing_list.dart';
 import 'package:sales_pilot_pro/module/salesModule/pages/task_management/task_list_screen.dart';
 import 'package:sales_pilot_pro/module/salesModule/pages/visits/new_visit.dart';
 
@@ -586,7 +587,9 @@ class DashboardElements {
               'Target & Pricing',
               () => Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const OrderListScreen()),
+                MaterialPageRoute(
+                  builder: (_) => const TargetPricingListScreen(),
+                ),
               ),
               bgColor: AppColors.amber,
             ),
