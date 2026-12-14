@@ -14,6 +14,8 @@ import 'package:sales_pilot_pro/module/salesModule/pages/leads/leads_screen.dart
 import 'package:sales_pilot_pro/module/salesModule/pages/order/order_list_screen.dart';
 import 'package:sales_pilot_pro/module/salesModule/pages/profile/profile.dart';
 import 'package:sales_pilot_pro/module/salesModule/pages/profile/admin_profile.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/request_center/approval_screen.dart';
+import 'package:sales_pilot_pro/module/salesModule/pages/request_center/request_list_screen.dart';
 import 'package:sales_pilot_pro/module/salesModule/pages/task_management/task_list_screen.dart';
 import 'package:provider/provider.dart';
 
@@ -160,11 +162,17 @@ class AppBottomNav extends StatelessWidget {
             iconColor: AppColors.productChimney,
             builder: (_) => const LeadsScreen(),
           ),
+          // RoleTab(
+          //   label: 'Orders',
+          //   icon: Icons.receipt_long_outlined,
+          //   iconColor: AppColors.productOvens,
+          //   builder: (_) => const OrderListScreen(showBottomNav: false),
+          // ),
           RoleTab(
-            label: 'Orders',
-            icon: Icons.receipt_long_outlined,
+            label: 'Requests',
+            icon: Icons.assignment_outlined,
             iconColor: AppColors.productOvens,
-            builder: (_) => const OrderListScreen(showBottomNav: false),
+            builder: (_) => const ApprovalScreen(showBottomNav: false),
           ),
           RoleTab(
             label: 'Tasks',
