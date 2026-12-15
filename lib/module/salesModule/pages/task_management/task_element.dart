@@ -327,10 +327,11 @@ class TaskElement {
     List<TaskUser> initialAssignees = const [],
   }) {
     Future<void> pickDueDate() async {
+      final today = DateUtils.dateOnly(DateTime.now());
       final picked = await showDatePicker(
         context: context,
-        initialDate: dueDate,
-        firstDate: DateTime(2000),
+        initialDate: dueDate.isBefore(today) ? today : dueDate,
+        firstDate: today,
         lastDate: DateTime(2100),
       );
       if (picked != null) onDueDateChanged(picked);
@@ -540,27 +541,60 @@ class _TaskAssigneeFieldState extends State<_TaskAssigneeField> {
                   : Wrap(
                       spacing: 6,
                       runSpacing: 4,
-                      children: _selectedUsers
-                          .map(
-                            (user) => Chip(
-                              label: Text(
-                                user.fullName.isEmpty
-                                    ? 'User ${user.id}'
-                                    : user.fullName,
+                      children: [
+                        ..._selectedUsers
+                            .take(2)
+                            .map(
+                              (user) => Chip(
+                                label: Text(
+                                  user.fullName.isEmpty
+                                      ? 'User ${user.id}'
+                                      : user.fullName,
+                                ),
+                                visualDensity: VisualDensity.compact,
+                                onDeleted: () {
+                                  setState(() => _selectedUsers.remove(user));
+                                  widget.controller.text = _selectedUsers
+                                      .map((u) => u.id)
+                                      .join(', ');
+                                  field.didChange(widget.controller.text);
+                                  field.validate();
+                                },
                               ),
-                              visualDensity: VisualDensity.compact,
-                              onDeleted: () {
-                                setState(() => _selectedUsers.remove(user));
-                                widget.controller.text = _selectedUsers
-                                    .map((u) => u.id)
-                                    .join(', ');
-                                field.didChange(widget.controller.text);
-                                field.validate();
-                              },
                             ),
-                          )
-                          .toList(),
+
+                        if (_selectedUsers.length > 2)
+                          Chip(
+                            label: Text('+${_selectedUsers.length - 2} more'),
+                            visualDensity: VisualDensity.compact,
+                          ),
+                      ],
                     ),
+
+              // : Wrap(
+              //     spacing: 6,
+              //     runSpacing: 4,
+              //     children: _selectedUsers
+              //         .map(
+              //           (user) => Chip(
+              //             label: Text(
+              //               user.fullName.isEmpty
+              //                   ? 'User ${user.id}'
+              //                   : user.fullName,
+              //             ),
+              //             visualDensity: VisualDensity.compact,
+              //             onDeleted: () {
+              //               setState(() => _selectedUsers.remove(user));
+              //               widget.controller.text = _selectedUsers
+              //                   .map((u) => u.id)
+              //                   .join(', ');
+              //               field.didChange(widget.controller.text);
+              //               field.validate();
+              //             },
+              //           ),
+              //         )
+              //         .toList(),
+              //   ),
             ),
           ),
         ],
@@ -804,10 +838,15 @@ class _AssigneeSelectionSheetState extends State<_AssigneeSelectionSheet> {
                 color: AppColors.regionBlue,
               ),
             ),
-            subtitle: Text(
-              ['ID: $id', if (user.email.isNotEmpty) user.email].join(' • '),
-              style: const TextStyle(fontSize: 11, color: AppColors.steel),
-            ),
+            subtitle: user.email.isEmpty
+                ? null
+                : Text(
+                    user.email,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.steel,
+                    ),
+                  ),
             trailing: Icon(
               selected ? Icons.check_circle : Icons.circle_outlined,
               color: selected ? AppColors.regionBlue : accent,

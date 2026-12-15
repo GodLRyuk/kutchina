@@ -21,6 +21,7 @@ class CreateTaskScreen extends StatefulWidget {
 }
 
 class _CreateTaskScreenState extends State<CreateTaskScreen> {
+  late Map<String, dynamic>? _task = widget.task;
   bool get _hasTask => widget.task != null && widget.task!.isNotEmpty;
 
   Future<void> _openForm(BuildContext context) async {
@@ -28,7 +29,14 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
       context,
       MaterialPageRoute(
         builder: (_) =>
-            TaskForm(task: widget.task, showBottomNav: widget.showBottomNav),
+            // TaskForm(task: widget.task, showBottomNav: widget.showBottomNav),
+            TaskForm(
+              task: _task,
+              showBottomNav: widget.showBottomNav,
+              onTaskChanged: (updated) {
+                if (mounted) setState(() => _task = updated);
+              },
+            ),
       ),
     );
     if (result != null && context.mounted) Navigator.pop(context, result);
@@ -44,7 +52,6 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
   Widget build(BuildContext context) {
     if (!_hasTask) return TaskForm(showBottomNav: widget.showBottomNav);
 
-    
     final auth = context.watch<AuthProvider>();
     final isSalesExecutive = auth.role == AppRole.salesExec;
 
@@ -74,10 +81,13 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
             child: TaskElement.taskElementSummaryCard(
-              widget.task!,
-              buttonText:isSalesExecutive ? 'Update Status' : 'View Task Flow',
-               onReassign: () => isSalesExecutive ? showUpdateStatusDialog(context, widget.task!): _openForm(context),
-              //onReassign: () => _openForm(context),
+              //widget.task!,
+              _task!,
+              buttonText: isSalesExecutive ? 'Update Status' : 'View Task Flow',
+              onReassign: () => isSalesExecutive
+                  ? showUpdateStatusDialog(context, _task!)
+                  : _openForm(context),
+              
             ),
           ),
         ),

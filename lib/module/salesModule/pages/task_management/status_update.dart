@@ -99,7 +99,7 @@ class _UpdateStatusDialogState extends State<UpdateStatusDialog> {
   }
 
   String _fmt(DateTime d) =>
-          '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
   void _close() => Navigator.of(context).pop();
 
@@ -110,33 +110,62 @@ class _UpdateStatusDialogState extends State<UpdateStatusDialog> {
     'follow_reason': changingReasonController.text.trim(),
   };
 
+  // Future<void> _submit() async {
+  //   print("date is ${followUpDate}");
+  //   setState(() => submitting = true);
+  //   try {
+  //     if (!mounted) return;
+  //     final response = await ApiService.instance.patch(
+  //       '/api/v1/task/tasks/${widget.task['id']}/status/',
+  //       data: _submissionData,
+  //     );
+  //     if (response.statusCode == 200) {
+  //       print("Status update successful");
+  //       Navigator.of(context).pop(true);
+  //     } else {
+  //       setState(() {
+  //         submitting = false;
+
+  //       });
+  //     }
+  //   } catch (e) {
+  //     if (!mounted) return;
+  //     setState(() {
+  //       submitting = false;
+  //       error = e.toString();
+  //     });
+  //   }
+
+  // }
+
   Future<void> _submit() async {
-    print("date is ${followUpDate}");
     setState(() => submitting = true);
     try {
-      if (!mounted) return;
       final response = await ApiService.instance.patch(
         '/api/v1/task/tasks/${widget.task['id']}/status/',
         data: _submissionData,
       );
       if (response.statusCode == 200) {
-        print("Status update successful");
+        if (!mounted) return;
         Navigator.of(context).pop(true);
-      } else {
-        setState(() {
-          submitting = false; 
-          //error = 'Status update failed (${response.statusCode})';
-        });
-        
       }
     } catch (e) {
       if (!mounted) return;
-      setState(() {
-        submitting = false;
-        error = e.toString();
-      });
-    }
+      setState(() => submitting = false);
 
+      String message = 'Something went wrong';
+
+      if (e is ApiException) {
+        message = e.message; // default message
+        final data = e.data;
+        if (data is Map && data.isNotEmpty) {
+          final first = data.values.first;
+          message = first is List ? first.first.toString() : first.toString();
+        }
+      }
+
+      _showErrorDialog(message);
+    }
   }
 
   @override
@@ -492,6 +521,87 @@ class _UpdateStatusDialogState extends State<UpdateStatusDialog> {
       enabledBorder: border(AppColors.line),
       disabledBorder: border(AppColors.line),
       focusedBorder: border(accent, 1.6),
+    );
+  }
+
+  void _showErrorDialog(String message) {
+    showDialog(
+      context: context,
+      builder: (ctx) => Dialog(
+        backgroundColor: AppColors.white,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: Colors.red.withOpacity(0.10),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.warning_amber_rounded,
+                  color: Colors.red,
+                  size: 28,
+                ),
+              ),
+              const SizedBox(height: 14),
+              const Text(
+                "Can't update status",
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.ink,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 14,
+                  height: 1.4,
+                  color: AppColors.ink,
+                ),
+              ),
+              const SizedBox(height: 18),
+              Container(
+                height: 46,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  gradient: AppColors.buttonGradient,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: (){
+                      Navigator.pop(ctx);
+                     Navigator.pop(context); 
+                    
+                    },
+                    child: const Center(
+                      child: Text(
+                        'Got it',
+                        style: TextStyle(
+                          color: AppColors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 15,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

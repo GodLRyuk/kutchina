@@ -16,8 +16,14 @@ import 'package:provider/provider.dart';
 class TaskForm extends StatefulWidget {
   final Map<String, dynamic>? task;
   final bool showBottomNav;
+  final ValueChanged<Map<String, dynamic>>? onTaskChanged;
 
-  const TaskForm({super.key, this.task, this.showBottomNav = true});
+  const TaskForm({
+    super.key,
+    this.task,
+    this.showBottomNav = true,
+    this.onTaskChanged,
+  });
 
   @override
   State<TaskForm> createState() => _TaskFormState();
@@ -49,7 +55,6 @@ class _TaskFormState extends State<TaskForm> {
   @override
   void initState() {
     super.initState();
-    //print("task in task_form page is ${widget.task}");
     if (_isSubTask) _loadSubTasks();
   }
 
@@ -88,6 +93,39 @@ class _TaskFormState extends State<TaskForm> {
 
   int _depthOf(int index) => (_subTasks[index]['_depth'] ?? 0) as int;
 
+  // ids of opened tasks (empty = all hidden)
+  final Set<String> _openIds = {};
+
+  bool _isOpen(int i) => _openIds.contains('${_subTasks[i]['id']}');
+
+  void _toggle(int i) {
+    final id = '${_subTasks[i]['id']}';
+    setState(() {
+      if (!_openIds.remove(id)) _openIds.add(id);
+    });
+  }
+
+  int _childCount(int i) {
+    var count = 0;
+    for (var j = i + 1; j < _subTasks.length; j++) {
+      if (_depthOf(j) <= _depthOf(i)) break;
+      count++;
+    }
+    return count;
+  }
+
+  List<int> _visibleRows() {
+    final rows = <int>[];
+    int? hiddenDepth;
+    for (var i = 0; i < _subTasks.length; i++) {
+      final depth = _depthOf(i);
+      if (hiddenDepth != null && depth > hiddenDepth) continue;
+      rows.add(i);
+      hiddenDepth = _isOpen(i) ? null : depth;
+    }
+    return rows;
+  }
+
   /// Loads the task tree and picks the children of the opened task.
   Future<void> _loadSubTasks() async {
     final id = _parentId;
@@ -118,9 +156,7 @@ class _TaskFormState extends State<TaskForm> {
           ..addAll(flat);
       });
 
-      // debugPrint('widget.task  = ${widget.task}');
-      // debugPrint('_freshTask   = $_freshTask');
-      // debugPrint('_currentTask = $_currentTask');
+      widget.onTaskChanged?.call(_currentTask);
     } catch (e) {
       debugPrint('task tree error: $e');
     }
@@ -223,7 +259,8 @@ class _TaskFormState extends State<TaskForm> {
       extendBodyBehindAppBar: true,
       appBar: AppTopBar.brand(
         centerImage: const AssetImage('assets/images/logo.jpg'),
-        showBackButton: true,
+        //showBackButton: true,
+        showBackButton: !_showForm,
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 14),
@@ -261,9 +298,8 @@ class _TaskFormState extends State<TaskForm> {
                           (!_showForm && isTaskAssignee(_currentTask, myId))
                           ? () => showUpdateStatusDialog(context, _currentTask)
                           : null,
-                     
                     ),
-            
+
                   // 2. Assign / edit task form
                   if (formVisible) ...[
                     if (_isSubTask) const SizedBox(height: 16),
@@ -276,20 +312,43 @@ class _TaskFormState extends State<TaskForm> {
                       onCancel: _onCancel,
                     ),
                   ],
-            
+
                   // 3. Sub task tree
                   if (_isSubTask && _subTasks.isNotEmpty && !_showForm) ...[
                     _subTaskHeader(),
-                    for (var i = 0; i < _subTasks.length; i++)
+                    // for (var i = 0; i < _subTasks.length; i++)
+                    //   _treeRow(
+                    //     SubTaskCard(
+                    //       task: _subTasks[i],
+                    //       onEdit: isTaskCreator(_subTasks[i], myId)
+                    //           ? () => _openEditForm(_subTasks[i])
+                    //           : null,
+                    //       onUpdateStatus: isTaskAssignee(_subTasks[i], myId)
+                    //           ? () =>
+                    //                 showUpdateStatusDialog(context, _subTasks[i])
+                    //           : null,
+                    //     ),
+                    //     depth: _depthOf(i),
+                    //     continues: [
+                    //       for (var k = 0; k <= _depthOf(i); k++) _hasNext(i, k),
+                    //     ],
+                    //   ),
+
+                    for (final i in _visibleRows())
                       _treeRow(
                         SubTaskCard(
                           task: _subTasks[i],
+                          childCount: _childCount(i),
+                          expanded: _isOpen(i),
+                          onToggle: () => _toggle(i),
                           onEdit: isTaskCreator(_subTasks[i], myId)
                               ? () => _openEditForm(_subTasks[i])
                               : null,
                           onUpdateStatus: isTaskAssignee(_subTasks[i], myId)
-                              ? () =>
-                                    showUpdateStatusDialog(context, _subTasks[i])
+                              ? () => showUpdateStatusDialog(
+                                  context,
+                                  _subTasks[i],
+                                )
                               : null,
                         ),
                         depth: _depthOf(i),

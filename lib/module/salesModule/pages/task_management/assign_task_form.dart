@@ -66,7 +66,6 @@ class _AssignTaskFormState extends State<AssignTaskForm> {
         DateTime.tryParse('${task['due_date'] ?? task['dueDate']}') ??
         DateTime.now();
     _priority = (task['priority'] ?? 'medium').toString().toLowerCase();
-    // _status = (task['status'] ?? 'pending').toString().toLowerCase();
     _assigneeController.text = _initialAssignees.map((u) => u.id).join(', ');
    
   }
