@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "225489356772",
+    "project_id": "sales-pilot-pro",
+    "storage_bucket": "sales-pilot-pro.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:225489356772:android:8ebc7b993c3cd156f969f1",
+        "android_client_info": {
+          "package_name": "com.salespilotpro.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBk1WxspLjhKifbKWPuwwGn7dzPHLfn7ao"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

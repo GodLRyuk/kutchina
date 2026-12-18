@@ -54,6 +54,9 @@ class _ParentTaskCardState extends State<ParentTaskCard> {
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
     final isHod = auth.role == AppRole.hod;
+     final isCreator = isTaskCreator(widget.task, auth.user?.id);
+     print("iscreateor $isCreator");
+   
 
     final title =
         (widget.task['title'] ?? widget.task['name'] ?? 'Untitled task')
@@ -62,10 +65,10 @@ class _ParentTaskCardState extends State<ParentTaskCard> {
     final priority = (widget.task['priority'] ?? 'medium').toString();
     String disposition = '';
     final list = widget.task['assignments'];
-    if (list is List && list.isNotEmpty) {
+    if (isCreator && list is List && list.isNotEmpty) {
       disposition = (list[0]['disposition_name'] ?? '').toString().trim();
     }
-    print('PARENT disposition = $disposition');
+    
 
     return Stack(
       children: [
@@ -199,18 +202,18 @@ class _ParentTaskCardState extends State<ParentTaskCard> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisAlignment:
-                        MainAxisAlignment.start, // CHANGED (was spaceBetween)
+                        MainAxisAlignment.start, 
                     children: [
                       Padding(
                         padding: EdgeInsets.only(
-                          top: disposition.isEmpty ? 0 : 28, // CHANGED (was 20)
+                          top: disposition.isEmpty ? 0 : 36, 
                         ),
                         child: Align(
                           alignment: Alignment.centerRight,
                           child: PriorityPill(priority),
                         ),
                       ),
-                      const SizedBox(height: 10), // CHANGED (was 8)
+                      const SizedBox(height: 10), 
 
                       if (widget.onAssign != null && !isHod)
                         _CardButton(
@@ -333,15 +336,12 @@ class _SubTaskCardState extends State<SubTaskCard> {
       disposition = (list[0]['disposition_name'] ?? '').toString().trim();
       print("disposition name $disposition");
     }
+    final hasTag = disposition.isNotEmpty;
+
     return Stack(
       children: [
         _CardShell(
-          padding: EdgeInsets.fromLTRB(
-            14,
-            disposition.isEmpty ? 12 : 8,
-            12,
-            12,
-          ),
+          padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -352,29 +352,25 @@ class _SubTaskCardState extends State<SubTaskCard> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Padding(
-                          padding: EdgeInsets.only(
-                            right: disposition.isEmpty ? 0 : 36,
-                          ),
-                          child: Row(
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  title,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.charcoal,
-                                    fontFamily: AppFonts.display,
-                                  ),
+                        // Title + priority (no tag space needed, buttons are below the tag)
+                        Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.charcoal,
+                                  fontFamily: AppFonts.display,
                                 ),
                               ),
-                              const SizedBox(width: 8),
-                              PriorityPill(priority),
-                            ],
-                          ),
+                            ),
+                            const SizedBox(width: 8),
+                            PriorityPill(priority),
+                          ],
                         ),
                         const SizedBox(height: 4),
                         if (byName.isNotEmpty) ...[
@@ -391,13 +387,6 @@ class _SubTaskCardState extends State<SubTaskCard> {
                           due: due,
                           style: _bodyStyle,
                         ),
-                        // Text(
-                        //   [
-                        //     if (assignees.isNotEmpty) 'Assigned to $assignees',
-                        //     'Due $due',
-                        //   ].join(' · '),
-                        //   style: _bodyStyle,
-                        // ),
                         if (reason.isNotEmpty) ...[
                           const SizedBox(height: 2),
                           Text(
@@ -410,57 +399,78 @@ class _SubTaskCardState extends State<SubTaskCard> {
                       ],
                     ),
                   ),
-                  if (widget.onEdit != null) ...[
-                    const SizedBox(width: 8),
-                    InkWell(
-                      onTap: widget.onEdit,
-                      borderRadius: BorderRadius.circular(AppRadius.sm + 1),
-                      child: Container(
-                        width: 38,
-                        height: 38,
-                        decoration: BoxDecoration(
-                          color: _blue.withOpacity(0.1),
 
-                          borderRadius: BorderRadius.circular(AppRadius.sm + 1),
-                        ),
-                        child: const Icon(
-                          Icons.edit_outlined,
-                          size: 18,
-                          color: _blue,
-                        ),
+                  // Action buttons: pushed below the corner tag
+                  if (widget.onEdit != null || widget.onUpdateStatus != null)
+                    Padding(
+                      padding: EdgeInsets.only(left: 8, top: hasTag ? 22 : 0),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (widget.onEdit != null)
+                            InkWell(
+                              onTap: widget.onEdit,
+                              borderRadius: BorderRadius.circular(
+                                AppRadius.sm + 1,
+                              ),
+                              child: Container(
+                                width: 34,
+                                height: 34,
+                                decoration: BoxDecoration(
+                                  color: _blue.withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.sm + 1,
+                                  ),
+                                ),
+                                child: const Icon(
+                                  Icons.edit_outlined,
+                                  size: 18,
+                                  color: _blue,
+                                ),
+                              ),
+                            ),
+                          if (widget.onEdit != null &&
+                              widget.onUpdateStatus != null)
+                            const SizedBox(width: 6),
+                          if (widget.onUpdateStatus != null)
+                            InkWell(
+                              onTap: widget.onUpdateStatus,
+                              borderRadius: BorderRadius.circular(
+                                AppRadius.sm + 1,
+                              ),
+                              child: Container(
+                                width: 34,
+                                height: 34,
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: _borderColor),
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.sm + 1,
+                                  ),
+                                ),
+                                child: const Icon(
+                                  Icons.change_circle_rounded,
+                                  size: 18,
+                                  color: _blue,
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
                     ),
-                  ],
-
-                  // For update status
-                  if (widget.onUpdateStatus != null) ...[
-                    const SizedBox(width: 8),
-                    InkWell(
-                      onTap: widget.onUpdateStatus,
-                      borderRadius: BorderRadius.circular(AppRadius.sm + 1),
-                      child: Container(
-                        width: 38,
-                        height: 38,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: _borderColor),
-                          borderRadius: BorderRadius.circular(AppRadius.sm + 1),
-                        ),
-                        child: const Icon(
-                          Icons.change_circle_rounded,
-                          size: 18,
-                          color: _blue,
-                        ),
-                      ),
-                    ),
-                  ],
                 ],
               ),
               if (widget.childCount > 0) _viewMoreButton(),
             ],
           ),
         ),
-        if (disposition.isNotEmpty)
-          Positioned(top: 0, right: 0, child: DispositionTag(disposition)),
+
+        // Corner tag, inset by the 1px card border so it follows the rounded corner
+        if (hasTag)
+          Positioned(
+            top: 1,
+            right: 1,
+            child: DispositionTag(disposition, radius: AppRadius.md - 1),
+          ),
       ],
     );
   }

@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sales_pilot_pro/core/offline/connectivity_service.dart';
@@ -6,6 +7,8 @@ import 'package:sales_pilot_pro/core/offline/pending_sync_screen.dart';
 import 'package:sales_pilot_pro/core/offline/sync_service.dart';
 import 'package:sales_pilot_pro/core/provider/app_providers.dart';
 import 'package:sales_pilot_pro/core/services/api_services.dart';
+import 'package:sales_pilot_pro/core/services/notification_service.dart';
+import 'package:sales_pilot_pro/firebase_options.dart';
 import 'package:sales_pilot_pro/module/globalFeatures/otp/otp_screen.dart';
 import 'package:sales_pilot_pro/module/salesModule/pages/features/feature_list_screen.dart';
 import 'package:sales_pilot_pro/splash_screen.dart';
@@ -20,8 +23,22 @@ import 'module/salesModule/pages/leads/leads_screen.dart';
 final GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
 bool _sessionDialogVisible = false;
 
+
+// Function to listen to background changes
+// Future _firebaseBackgroundMessage(RemoteMessage message) async{
+//   if(message.notification != null)
+//   {
+//     print("some notification receive");
+//   }
+// }
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  //PushNotifications.init();
+ // FirebaseMessaging.onBackgroundMessage(_firebaseBackgroundMessage);
+
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   ApiService.onSessionExpired = _showSessionExpiredDialog;
   // Offline support: watch the network first, then let the queue start
