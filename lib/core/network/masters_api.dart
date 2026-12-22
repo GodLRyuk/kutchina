@@ -198,6 +198,7 @@ class TaskUser {
   final String email;
   final String phone;
   final String role;
+  final String locationId;
 
   const TaskUser({
     required this.id,
@@ -208,12 +209,17 @@ class TaskUser {
     required this.email,
     required this.phone,
     required this.role,
+    this.locationId = '',
   });
   String get fullName =>
       [firstName, middleName, lastName].where((p) => p.isNotEmpty).join(' ');
 
   factory TaskUser.fromJson(Map<String, dynamic> json) {
     String s(String key) => json[key]?.toString().trim() ?? '';
+    final location = json['location'];
+    final locationId = location is Map
+        ? location['id'] ?? location['location_id']
+        : location;
     return TaskUser(
       id: s('id'),
       userId: s('userid'),
@@ -223,6 +229,9 @@ class TaskUser {
       email: s('email'),
       phone: s('phone'),
       role: s('role'),
+      locationId: s('location_id').isNotEmpty
+          ? s('location_id')
+          : locationId?.toString().trim() ?? '',
     );
   }
 }
@@ -1161,10 +1170,8 @@ class TaskUsersApi {
     int pageSize = 10,
     String search = '',
   }) async {
-  
     final isSearch = search.isNotEmpty;
-    print("search is $search");
-     
+
     final res = await ApiService.instance.getCached(
       '/api/v1/task/users/',
       queryParams: isSearch
@@ -1172,7 +1179,6 @@ class TaskUsersApi {
           : {'page': page, 'page_size': pageSize},
     );
     final raw = res.data;
-    print("raw data is $raw");
 
     final List list;
     int? count;
@@ -1501,18 +1507,20 @@ class Disposition {
       '/api/v1/masters/dispositions/',
     );
     final raw = res.data;
-    final list = raw is List ? raw : (raw is Map ? raw['data'] as List? ?? [] : []);
+    final list = raw is List
+        ? raw
+        : (raw is Map ? raw['data'] as List? ?? [] : []);
     return list
-      .whereType<Map<String, dynamic>>()
-      .map(Disposition.fromJson)
-      .toList();
+        .whereType<Map<String, dynamic>>()
+        .map(Disposition.fromJson)
+        .toList();
   }
 }
 
 // For Disposition Api List fetch
 class Subdisposition {
   final String id;
-  final String dispositionId; 
+  final String dispositionId;
   final String name;
 
   Subdisposition({
@@ -1534,8 +1542,9 @@ class Subdisposition {
       '/api/v1/masters/sub-dispositions/',
     );
     final raw = res.data;
-    final list =
-        raw is List ? raw : (raw is Map ? raw['data'] as List? ?? [] : []);
+    final list = raw is List
+        ? raw
+        : (raw is Map ? raw['data'] as List? ?? [] : []);
     return list
         .whereType<Map<String, dynamic>>()
         .map(Subdisposition.fromJson)

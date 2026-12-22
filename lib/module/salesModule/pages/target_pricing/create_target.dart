@@ -16,7 +16,7 @@ class CreateTargetScreen extends StatefulWidget {
 
 class _CreateTargetScreenState extends State<CreateTargetScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _usersByCode = <String, AdminUser>{};
+  final _usersByCode = <String, TaskUser>{};
   String? _userId;
   bool _loadingUsers = true;
   String? _usersError;
@@ -44,12 +44,15 @@ class _CreateTargetScreenState extends State<CreateTargetScreen> {
       _usersError = null;
     });
 
-    final usersByCode = <String, AdminUser>{};
+    final usersByCode = <String, TaskUser>{};
     try {
       var pageNumber = 1;
-      AdminUsersPage page;
+      TaskUsersPage page;
       do {
-        page = await AdminUsersApi.fetchUsers(page: pageNumber++, pageSize: 50);
+        page = await TaskUsersApi.fetchAssignTasks(
+          page: pageNumber++,
+          pageSize: 50,
+        );
         if (!mounted) return;
         for (final user in page.users) {
           if (user.userId.isNotEmpty) usersByCode[user.userId] = user;

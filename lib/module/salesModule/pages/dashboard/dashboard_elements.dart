@@ -8,7 +8,6 @@ import 'package:sales_pilot_pro/core/widgets/app_widgets.dart';
 import 'package:sales_pilot_pro/core/widgets/skeleton_loader.dart';
 import 'package:sales_pilot_pro/module/salesModule/models/visit_model.dart';
 import 'package:sales_pilot_pro/module/salesModule/pages/area/area_performance_screen.dart';
-import 'package:sales_pilot_pro/module/salesModule/pages/features/feature_list_screen.dart';
 import 'package:sales_pilot_pro/module/salesModule/pages/order/new_order_sheet.dart';
 import 'package:sales_pilot_pro/module/salesModule/pages/order/order_list_screen.dart';
 import 'package:sales_pilot_pro/module/salesModule/pages/request_center/approval_screen.dart';
@@ -670,11 +669,11 @@ class DashboardElements {
           children: [
             AdminWidget.quickAction(
               Icons.description_outlined,
-              'Area',
+              'Target',
               () => Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => const AreaPerformanceScreen(),
+                  builder: (_) => const TargetPricingListScreen(),
                 ),
               ),
               bgColor: AppColors.aiBlue,
